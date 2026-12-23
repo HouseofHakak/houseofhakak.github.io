@@ -25,7 +25,7 @@
   --gold-pale:#d9c29e;
   --wine:#4a2422;
   --wine-deep:#2e1614;
-  --moss:#2b3b32;
+  --moss:#263b32;
   --line:rgba(105,78,48,.18);
   --line-light:rgba(255,255,255,.08);
   --serif:'Cormorant Garamond',Georgia,serif;
@@ -33,21 +33,24 @@
   --ease-out:cubic-bezier(.19,1,.22,1);
   --ease-soft:cubic-bezier(.4,0,.2,1);
 
-  /* Pashmina / Kani-inspired inline motif — no external image */
-  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b18a51' stroke-width='1' opacity='.18'%3E%3Cpath d='M60 12c18 12 28 28 28 46 0 20-14 34-28 46-14-12-28-26-28-46 0-18 10-34 28-46z'/%3E%3Cpath d='M60 30c10 8 16 18 16 28 0 12-8 22-16 30-8-8-16-18-16-30 0-10 6-20 16-28z'/%3E%3Ccircle cx='60' cy='58' r='5'/%3E%3C/g%3E%3Cg fill='%23b18a51' opacity='.14'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='108' cy='12' r='2'/%3E%3Ccircle cx='12' cy='108' r='2'/%3E%3Ccircle cx='108' cy='108' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  /* Kashmiri Kani / Pashmina Boteh (paisley) tiled motif */
+  --pashmina-motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23b18a51' stroke-width='1.1' opacity='.2'%3E%3Cpath d='M80 18c20 14 34 30 34 52 0 22-16 38-34 52-18-14-34-30-34-52 0-22 14-38 34-52z'/%3E%3Cpath d='M80 38c11 9 19 19 19 32 0 13-8 24-19 33-11-9-19-20-19-33 0-13 8-23 19-32z'/%3E%3Cpath d='M80 58c5 4 9 8 9 14 0 6-4 11-9 15-5-4-9-9-9-15 0-6 4-10 9-14z'/%3E%3Cpath d='M20 80c8-8 18-8 26 0-8 8-18 8-26 0z'/%3E%3Cpath d='M114 80c8-8 18-8 26 0-8 8-18 8-26 0z'/%3E%3C/g%3E%3Cg fill='%23b18a51' opacity='.16'%3E%3Ccircle cx='80' cy='80' r='2.5'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3Ccircle cx='136' cy='24' r='2'/%3E%3Ccircle cx='24' cy='136' r='2'/%3E%3Ccircle cx='136' cy='136' r='2'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Subtle woven pashmina twill lines */
+  --pashmina-weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg stroke='%23b18a51' stroke-width='.7' opacity='.13'%3E%3Cpath d='M0 12h48M0 24h48M0 36h48'/%3E%3Cpath d='M12 0v48M24 0v48M36 0v48'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:86px;
+  scroll-padding-top:84px;
   -webkit-font-smoothing:antialiased;
   -webkit-text-size-adjust:100%;
 }
 body{
   background-color:var(--paper);
-  background-image:var(--motif);
-  background-size:150px 150px;
+  background-image:var(--pashmina-motif);
+  background-size:160px 160px;
   color:var(--ink);
   font-family:var(--sans);
   font-weight:300;
@@ -56,7 +59,7 @@ body{
   font-size:15px;
 }
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+img,svg{display:block;max-width:100%}
 ::selection{background:var(--gold);color:var(--ivory)}
 
 .container{width:min(1320px,90%);margin:auto}
@@ -189,46 +192,54 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 /* ============================================================
-   HERO — CINEMATIC
+   HERO — PASHMINA SHAWL ARTWORK (NO JEWELRY / NO RANDOM PHOTO)
    ============================================================ */
 .hero{
   min-height:100svh;
   position:relative;
   display:flex;
   align-items:flex-end;
-  background:var(--wine-deep);
+  background:
+    radial-gradient(circle at 78% 24%, rgba(177,138,81,.22), transparent 42%),
+    radial-gradient(circle at 18% 72%, rgba(74,36,34,.55), transparent 50%),
+    var(--wine-deep);
   overflow:hidden;
 }
 
-.hero-media{
-  position:absolute;inset:0;
+.hero-art{
+  position:absolute;
+  inset:0;
   z-index:0;
+  pointer-events:none;
+  display:grid;
+  place-items:center;
 }
-.hero-media img{
-  width:100%;height:100%;
-  object-fit:cover;
-  object-position:center 35%;
-  opacity:.62;
-  transform:scale(1.08);
-  animation:slowZoom 28s ease-in-out infinite alternate;
+.hero-art svg{
+  width:min(1100px, 125vw);
+  height:auto;
+  opacity:.72;
+  animation:slowFloat 24s ease-in-out infinite alternate;
 }
-@keyframes slowZoom{
-  from{transform:scale(1.04)}
-  to{transform:scale(1.15)}
+@keyframes slowFloat{
+  from{transform:scale(1) translateY(0)}
+  to{transform:scale(1.05) translateY(-10px)}
 }
 
-.hero-media::after{
+.hero-media::after{display:none}
+.hero::after{
   content:'';
   position:absolute;inset:0;
+  z-index:1;
   background:
-    linear-gradient(to top, rgba(28,22,18,.94) 0%, rgba(28,22,18,.48) 42%, rgba(28,22,18,.16) 72%, rgba(28,22,18,.32) 100%),
-    linear-gradient(to right, rgba(28,22,18,.52) 0%, transparent 58%);
+    linear-gradient(to top, rgba(28,22,18,.94) 0%, rgba(28,22,18,.46) 44%, rgba(28,22,18,.18) 74%, rgba(28,22,18,.36) 100%),
+    linear-gradient(to right, rgba(28,22,18,.68) 0%, rgba(28,22,18,.18) 58%, transparent 100%);
+  pointer-events:none;
 }
 
 .hero-frame{
   position:absolute;
   inset:clamp(12px,2.4vw,28px);
-  border:1px solid rgba(217,194,158,.22);
+  border:1px solid rgba(217,194,158,.26);
   z-index:2;
   pointer-events:none;
 }
@@ -275,7 +286,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .hero-lede{
   font-size:clamp(.88rem,1.1vw,1.02rem);
   line-height:1.9;
-  color:rgba(250,246,239,.78);
+  color:rgba(250,246,239,.82);
   max-width:540px;
   margin-bottom:34px;
   font-weight:300;
@@ -315,7 +326,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .btn-gold:hover{background:transparent;color:var(--gold-pale)}
 
 .btn-ghost{
-  border-color:rgba(250,246,239,.35);
+  border-color:rgba(250,246,239,.4);
   color:var(--ivory);
 }
 .btn-ghost:hover{border-color:var(--ivory);background:rgba(250,246,239,.08)}
@@ -364,7 +375,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
    ============================================================ */
 .manifesto{
   background-color:var(--ivory);
-  background-image:var(--motif);
+  background-image:var(--pashmina-motif);
   background-size:160px 160px;
   padding:clamp(64px,9vh,110px) 0;
   border-bottom:1px solid var(--line);
@@ -396,12 +407,12 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .section-dark{background:var(--wine-deep);color:var(--ivory);background-image:none}
 .section-paper{
   background-color:var(--paper);
-  background-image:var(--motif);
+  background-image:var(--pashmina-motif);
   background-size:170px 170px;
 }
 .section-ivory{
   background-color:var(--ivory);
-  background-image:var(--motif);
+  background-image:var(--pashmina-motif);
   background-size:170px 170px;
 }
 
@@ -424,7 +435,6 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   max-width:580px;
 }
 .section-header.center p{margin-left:auto;margin-right:auto}
-.section-dark .section-header p{color:rgba(250,246,239,.68)}
 
 /* ============================================================
    CRAFT TIMELINE
@@ -461,7 +471,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 /* ============================================================
-   COLLECTION
+   COLLECTION — SVG PASHMINA SHAWL DETAIL
    ============================================================ */
 .collection-grid{
   display:grid;
@@ -472,22 +482,22 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .collection-visual{
   position:relative;
   overflow:hidden;
-  background:var(--paper-deep);
+  background:var(--wine-deep);
+  border:1px solid var(--line);
 }
-.collection-visual img{
+.collection-visual svg{
   width:100%;
   height:clamp(420px,55vh,620px);
   object-fit:cover;
   transition:transform 1.4s var(--ease-out);
-  filter:saturate(.85);
 }
-.collection-visual:hover img{transform:scale(1.06)}
+.collection-visual:hover svg{transform:scale(1.04)}
 
 .collection-caption{
   position:absolute;
   bottom:0;left:0;right:0;
   padding:40px 24px 20px;
-  background:linear-gradient(transparent, rgba(28,22,18,.78));
+  background:linear-gradient(transparent, rgba(28,22,18,.82));
   color:var(--ivory);
   font-family:var(--serif);
   font-style:italic;
@@ -527,7 +537,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 /* ============================================================
-   ARTISAN SPOTLIGHT
+   ARTISAN SPOTLIGHT — SVG LOOM & WEAVE
    ============================================================ */
 .artisan{
   display:grid;
@@ -541,11 +551,9 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   background:var(--paper);
   border:1px solid var(--line);
 }
-.artisan-image img{
+.artisan-image svg{
   width:100%;
   height:clamp(360px,48vh,520px);
-  object-fit:cover;
-  filter:sepia(12%);
 }
 .artisan-quote{
   font-family:var(--serif);
@@ -670,7 +678,10 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 .chain-photo{
   overflow:hidden;
-  background:var(--paper-deep);
+  background:var(--wine-deep);
+  min-height:230px;
+  display:grid;
+  place-items:center;
 }
 .chain-photo img{
   width:100%;
@@ -680,6 +691,15 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   transition:transform 1s var(--ease-out);
 }
 .chain-founder-card:hover .chain-photo img{transform:scale(1.05)}
+.chain-fallback{
+  display:none;
+  width:100%;
+  height:240px;
+  padding:16px;
+  color:var(--gold-pale);
+  text-align:center;
+}
+.chain-fallback svg{width:100%;height:100%}
 .chain-copy .chain-era{
   display:block;
   font-family:var(--sans);
@@ -728,7 +748,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   margin:14px 0 22px;
 }
 .salon-copy p{
-  color:rgba(250,246,239,.7);
+  color:rgba(250,246,239,.72);
   font-size:.9rem;
   line-height:1.9;
   margin-bottom:16px;
@@ -766,7 +786,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 .salon-detail span{
   font-size:.82rem;
-  color:rgba(250,246,239,.75);
+  color:rgba(250,246,239,.78);
   line-height:1.7;
 }
 
@@ -831,7 +851,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
    ============================================================ */
 .contact-band{
   background-color:var(--ivory);
-  background-image:var(--motif);
+  background-image:var(--pashmina-motif);
   background-size:170px 170px;
   text-align:center;
   padding:clamp(64px,9vh,100px) 0;
@@ -857,11 +877,11 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 .addresses address{
   font-style:normal;
-  background:rgba(255,253,249,.62);
+  background:rgba(255,253,249,.78);
   border:1px solid var(--line);
   padding:18px 18px 16px;
-  font-size:.78rem;
-  line-height:1.8;
+  font-size:.8rem;
+  line-height:1.85;
   color:var(--ink-soft);
 }
 .addresses strong{
@@ -931,7 +951,7 @@ footer{
 .footer-address{
   width:100%;
   text-align:center;
-  color:rgba(250,246,239,.4);
+  color:rgba(250,246,239,.42);
   font-size:.52rem;
   line-height:1.9;
   margin-top:8px;
@@ -977,7 +997,7 @@ footer{
     position:absolute;
     top:100%;left:0;right:0;
     background:var(--paper);
-    background-image:var(--motif);
+    background-image:var(--pashmina-motif);
     background-size:160px 160px;
     padding:14px 5% 22px;
     border-bottom:1px solid var(--line);
@@ -999,7 +1019,7 @@ footer{
 
   .collection-grid,
   .artisan{grid-template-columns:1fr}
-  .collection-visual img{height:clamp(320px,45vh,460px)}
+  .collection-visual svg{height:clamp(320px,45vh,460px)}
   .field-row{grid-template-columns:1fr}
 
   .chain::before,
@@ -1026,12 +1046,9 @@ footer{
 
   .container{width:min(1320px,92%)}
 
-  .hero{
-    min-height:92svh;
-  }
-  .hero-content{
-    padding:72px 0 86px;
-  }
+  .hero{min-height:92svh}
+  .hero-art svg{width:170vw;opacity:.55}
+  .hero-content{padding:72px 0 86px}
   .hero h1{
     font-size:clamp(2.55rem,11vw,4.2rem);
     margin-bottom:20px;
@@ -1062,23 +1079,23 @@ footer{
   .timeline{grid-template-columns:1fr;gap:28px}
   .timeline-num{font-size:2.6rem}
 
-  .collection-visual img{
-    height:300px;
-  }
+  .collection-visual svg{height:300px}
   .collection-caption{
     font-size:1.05rem;
     padding:32px 18px 16px;
   }
 
   .artisan-image{padding:8px}
-  .artisan-image img{height:300px}
+  .artisan-image svg{height:300px}
 
   .chain-founder-card{
     grid-template-columns:1fr;
     text-align:center;
     padding:14px;
   }
-  .chain-photo img{height:260px}
+  .chain-photo img,
+  .chain-fallback,
+  .chain-photo{height:250px;min-height:250px}
   .chain-row.two,
   .chain-row.four{grid-template-columns:1fr}
   .chain-tier-label{
@@ -1089,11 +1106,8 @@ footer{
   .chain-card{padding:24px 18px}
 
   .salon-form{padding:22px 18px}
-  .field input,
-  .field select,
-  .field textarea{font-size:16px}
 
-  .addresses address{font-size:.82rem}
+  .addresses address{font-size:.84rem}
 
   .footer-inner{
     flex-direction:column;
@@ -1151,11 +1165,67 @@ footer{
 
 <main>
 
-<!-- HERO -->
+<!-- ============================================================
+     HERO — PURE PASHMINA SHAWL SVG ARTWORK
+     ============================================================ -->
 <section class="hero" id="home">
-  <div class="hero-media">
-    <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=2400&q=90" alt="Hand-woven Kashmiri pashmina textile in natural light">
+  <div class="hero-art" aria-hidden="true">
+    <!-- Kashmiri Pashmina Shawl / Kani Boteh & Border Illustration -->
+    <svg viewBox="0 0 1200 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="shawlGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4a2422"/>
+          <stop offset="50%" stop-color="#3a1b19"/>
+          <stop offset="100%" stop-color="#241311"/>
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d9c29e"/>
+          <stop offset="50%" stop-color="#b18a51"/>
+          <stop offset="100%" stop-color="#8c6836"/>
+        </linearGradient>
+        <pattern id="weavePat" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M0 12h24M12 0v24" stroke="#d9c29e" stroke-opacity=".08" stroke-width="1"/>
+        </pattern>
+      </defs>
+
+      <!-- Draped shawl silhouette -->
+      <path d="M180 80 C340 30 860 30 1020 80 C1120 280 1110 580 1010 760 C840 800 360 800 190 760 C90 580 80 280 180 80Z"
+            fill="url(#shawlGrad)" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity=".45"/>
+      <path d="M180 80 C340 30 860 30 1020 80 C1120 280 1110 580 1010 760 C840 800 360 800 190 760 C90 580 80 280 180 80Z"
+            fill="url(#weavePat)"/>
+
+      <!-- Shawl border frame -->
+      <path d="M220 125 C380 85 820 85 980 125 C1060 300 1055 560 970 715 C815 750 385 750 230 715 C145 560 140 300 220 125Z"
+            stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity=".55"/>
+
+      <!-- Central Kani Paisley / Boteh -->
+      <g stroke="url(#goldGrad)" stroke-width="2" stroke-opacity=".72">
+        <path d="M600 220 C700 290 760 390 720 500 C690 585 635 640 600 675 C565 640 510 585 480 500 C440 390 500 290 600 220Z"/>
+        <path d="M600 275 C670 330 710 405 680 490 C655 558 620 600 600 625 C580 600 545 558 520 490 C490 405 530 330 600 275Z"/>
+        <path d="M600 335 C640 370 665 420 645 478 C630 518 610 545 600 560 C590 545 570 518 555 478 C535 420 560 370 600 335Z"/>
+        <!-- Inner floral seed -->
+        <path d="M600 392 C618 412 628 438 618 465 C610 485 604 498 600 505 C596 498 590 485 582 465 C572 438 582 412 600 392Z"/>
+        <circle cx="600" cy="450" r="10" fill="#d9c29e" fill-opacity=".35"/>
+      </g>
+
+      <!-- Sozni floral vines left & right -->
+      <g stroke="url(#goldGrad)" stroke-width="1.5" stroke-opacity=".55">
+        <path d="M330 270 C390 290 420 350 400 420 C385 475 340 500 300 485"/>
+        <path d="M330 270 C350 245 385 240 410 260"/>
+        <path d="M870 270 C810 290 780 350 800 420 C815 475 860 500 900 485"/>
+        <path d="M870 270 C850 245 815 240 790 260"/>
+        <!-- Lower corner botehs -->
+        <path d="M320 590 C360 575 390 595 385 635 C380 668 345 688 318 668 C295 652 298 615 320 590Z"/>
+        <path d="M880 590 C840 575 810 595 815 635 C820 668 855 688 882 668 C905 652 902 615 880 590Z"/>
+      </g>
+
+      <!-- Handloom fringe / tassels at bottom -->
+      <g stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity=".48">
+        <path d="M360 748v38M385 750v42M410 752v40M435 753v44M460 754v40M485 755v44M510 756v40M535 756v44M560 757v40M585 757v44M610 757v40M635 757v44M660 756v40M685 756v44M710 755v40M735 754v44M760 753v40M785 752v44M810 750v40M835 748v38"/>
+      </g>
+    </svg>
   </div>
+
   <div class="hero-frame"></div>
 
   <div class="hero-content">
@@ -1246,7 +1316,36 @@ footer{
   <div class="container">
     <div class="collection-grid">
       <div class="collection-visual reveal">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85" alt="Fine pashmina shawl — hand-woven textile detail">
+        <!-- Kani shawl border & motif illustration -->
+        <svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kani shawl — hand-woven Kashmiri pashmina motif">
+          <rect width="800" height="640" fill="#2e1614"/>
+          <!-- Woven twill texture -->
+          <g stroke="#b18a51" stroke-opacity=".16" stroke-width="1">
+            <path d="M0 40h800M0 80h800M0 120h800M0 160h800M0 200h800M0 240h800M0 280h800M0 320h800M0 360h800M0 400h800M0 440h800M0 480h800M0 520h800M0 560h800M0 600h800"/>
+          </g>
+          <!-- Border -->
+          <rect x="34" y="34" width="732" height="572" fill="none" stroke="#d9c29e" stroke-opacity=".5" stroke-width="2"/>
+          <rect x="48" y="48" width="704" height="544" fill="none" stroke="#b18a51" stroke-opacity=".45" stroke-width="1" stroke-dasharray="6 6"/>
+          <!-- Large central Boteh -->
+          <g stroke="#d9c29e" stroke-width="2.2" fill="none" stroke-opacity=".8">
+            <path d="M400 140 C500 210 545 310 505 415 C475 495 435 545 400 575 C365 545 325 495 295 415 C255 310 300 210 400 140Z"/>
+            <path d="M400 195 C468 248 498 322 470 402 C448 465 420 500 400 520 C380 500 352 465 330 402 C302 322 332 248 400 195Z"/>
+            <path d="M400 255 C440 290 458 340 440 395 C426 432 410 455 400 468 C390 455 374 432 360 395 C342 340 360 290 400 255Z"/>
+            <circle cx="400" cy="360" r="14" fill="#b18a51" fill-opacity=".45"/>
+          </g>
+          <!-- Side floral butis -->
+          <g stroke="#b18a51" stroke-width="1.8" fill="none" stroke-opacity=".7">
+            <path d="M160 250 C205 260 225 305 205 350 C190 385 155 395 130 375 C108 355 115 315 135 285"/>
+            <path d="M640 250 C595 260 575 305 595 350 C610 385 645 395 670 375 C692 355 685 315 665 285"/>
+            <path d="M160 470 C200 455 230 480 220 520 C210 555 175 570 150 545 C130 525 135 492 160 470Z"/>
+            <path d="M640 470 C600 455 570 480 580 520 C590 555 625 570 650 545 C670 525 665 492 640 470Z"/>
+          </g>
+          <!-- Corner stars -->
+          <g fill="#d9c29e" fill-opacity=".5">
+            <circle cx="90" cy="90" r="4"/><circle cx="710" cy="90" r="4"/>
+            <circle cx="90" cy="550" r="4"/><circle cx="710" cy="550" r="4"/>
+          </g>
+        </svg>
         <div class="collection-caption">Kani · A coded language of motifs</div>
       </div>
 
@@ -1280,7 +1379,35 @@ footer{
   <div class="container">
     <div class="artisan">
       <div class="artisan-image reveal">
-        <img loading="lazy" src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=1200&q=85" alt="Traditional woven pashmina fabric — handloom detail">
+        <!-- Handloom & Pashmina Weave SVG -->
+        <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traditional Kashmiri pashmina handloom weave">
+          <rect width="600" height="640" fill="#f3ece1"/>
+          <!-- Warp & Weft threads -->
+          <g stroke="#b18a51" stroke-opacity=".35" stroke-width="1.5">
+            <path d="M70 0v640M100 0v640M130 0v640M160 0v640M190 0v640M220 0v640M250 0v640M280 0v640M310 0v640M340 0v640M370 0v640M400 0v640M430 0v640M460 0v640M490 0v640M520 0v640"/>
+          </g>
+          <!-- Woven pashmina cloth roll -->
+          <path d="M50 170 C210 135 390 135 550 170 L550 470 C390 505 210 505 50 470 Z"
+                fill="#4a2422" stroke="#b18a51" stroke-width="2" stroke-opacity=".65"/>
+          <!-- Weft lines across cloth -->
+          <g stroke="#d9c29e" stroke-opacity=".45" stroke-width="1.2">
+            <path d="M55 210 H545 M55 240 H545 M55 270 H545 M55 300 H545 M55 330 H545 M55 360 H545 M55 390 H545 M55 420 H545 M55 450 H545"/>
+          </g>
+          <!-- Emerging Kani pattern on loom -->
+          <g stroke="#d9c29e" stroke-width="1.8" fill="none" stroke-opacity=".85">
+            <path d="M300 220 C345 255 365 305 345 355 C330 390 312 415 300 432 C288 415 270 390 255 355 C235 305 255 255 300 220Z"/>
+            <path d="M300 260 C325 282 336 315 324 348 C315 370 305 385 300 394 C295 385 285 370 276 348 C264 315 275 282 300 260Z"/>
+          </g>
+          <!-- Wooden spool / shuttle (kani) -->
+          <g stroke="#3d332b" stroke-width="2" fill="#d9c29e">
+            <path d="M120 520 L480 520 L465 542 L135 542 Z"/>
+            <path d="M110 531 H490" stroke-width="2"/>
+          </g>
+          <!-- Loom frame pillars -->
+          <rect x="34" y="30" width="18" height="580" fill="#3d332b" fill-opacity=".75"/>
+          <rect x="548" y="30" width="18" height="580" fill="#3d332b" fill-opacity=".75"/>
+          <rect x="30" y="30" width="540" height="16" fill="#3d332b" fill-opacity=".75"/>
+        </svg>
       </div>
 
       <div class="artisan-copy reveal reveal-delay-1">
@@ -1330,10 +1457,19 @@ footer{
           <article class="chain-card chain-founder-card">
             <div class="chain-photo">
               <img
+                id="founderImg"
                 src="assets/habibulal-hakak.jpg"
                 alt="Late Habibullah Hakak, founder of HKSHAWLS"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=900&q=85'">
+                onerror="this.style.display='none';document.getElementById('founderFallback').style.display='block';">
+              <div class="chain-fallback" id="founderFallback" aria-label="Habibullah Hakak · Founder 1960">
+                <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="184" height="204" fill="none" stroke="#b18a51" stroke-width="1.2"/>
+                  <path d="M100 42 C122 60 132 86 124 114 C118 136 108 150 100 158 C92 150 82 136 76 114 C68 86 78 60 100 42Z" fill="none" stroke="#d9c29e" stroke-width="1.3"/>
+                  <text x="100" y="182" text-anchor="middle" fill="#d9c29e" font-family="Georgia,serif" font-size="13" font-style="italic">Habibullah Hakak</text>
+                  <text x="100" y="198" text-anchor="middle" fill="#b18a51" font-family="Arial,sans-serif" font-size="8" letter-spacing="2">EST. 1960</text>
+                </svg>
+              </div>
             </div>
             <div class="chain-copy">
               <span class="chain-era">Est. 1960 · Srinagar</span>
@@ -1433,29 +1569,22 @@ footer{
           <div class="salon-detail">
             <div class="salon-detail-icon">i</div>
             <div>
-              <strong>Main Office — Srinagar</strong>
-              <span>Buchpora Chowk, Sarfia Colony — Main Office, Srinagar, Jammu &amp; Kashmir.</span>
+              <strong>Srinagar — Dalake Ghat</strong>
+              <span>Kashmir, Srinagar — Dalake Ghat 2, Below SBI Bank.</span>
             </div>
           </div>
           <div class="salon-detail">
             <div class="salon-detail-icon">ii</div>
             <div>
-              <strong>Srinagar Salon</strong>
-              <span>Dalake Ghat 2, Below SBI Bank, Srinagar, Jammu &amp; Kashmir.</span>
+              <strong>New Delhi — Lajpat Nagar</strong>
+              <span>New Delhi — Lajpat Nagar 2, C-93.</span>
             </div>
           </div>
           <div class="salon-detail">
             <div class="salon-detail-icon">iii</div>
             <div>
-              <strong>New Delhi</strong>
-              <span>Lajpat Nagar 2, C-93, New Delhi.</span>
-            </div>
-          </div>
-          <div class="salon-detail">
-            <div class="salon-detail-icon">iv</div>
-            <div>
-              <strong>Wholesale &amp; Collaboration</strong>
-              <span>For design houses, galleries, and curators — please indicate in your request.</span>
+              <strong>Main Office — Buchpora Chowk</strong>
+              <span>Buchpora Chowk, Sarfia Colony — Main Office.</span>
             </div>
           </div>
         </div>
@@ -1485,9 +1614,9 @@ footer{
           <div class="field">
             <label for="salonPreference">Preference</label>
             <select id="salonPreference">
-              <option value="Srinagar salon — Dalake Ghat 2">Srinagar salon — Dalake Ghat 2</option>
-              <option value="Main Office — Buchpora Chowk">Main Office — Buchpora Chowk</option>
-              <option value="New Delhi — Lajpat Nagar 2">New Delhi — Lajpat Nagar 2</option>
+              <option value="Srinagar — Dalake Ghat 2, Below SBI Bank">Srinagar — Dalake Ghat 2, Below SBI Bank</option>
+              <option value="New Delhi — Lajpat Nagar 2, C-93">New Delhi — Lajpat Nagar 2, C-93</option>
+              <option value="Main Office — Buchpora Chowk, Sarfia Colony">Main Office — Buchpora Chowk, Sarfia Colony</option>
               <option value="My location">At my preferred location</option>
               <option value="Online">Online viewing</option>
             </select>
@@ -1525,26 +1654,26 @@ footer{
 <!-- CONTACT + ADDRESSES -->
 <section class="contact-band" id="contact">
   <div class="container reveal">
-    <span class="eyebrow">Srinagar · New Delhi</span>
+    <span class="eyebrow">Kashmir · Srinagar · New Delhi</span>
     <h2>HKSHAWLS</h2>
     <p>A wearable inheritance, since 1960.</p>
     <p style="margin-top:4px;font-size:.78rem;color:var(--gold);">Private appointments only.</p>
 
     <div class="addresses">
       <address>
-        <strong>Main Office · Srinagar</strong>
-        Buchpora Chowk, Sarfia Colony — Main Office,<br>
-        Srinagar, Jammu &amp; Kashmir.
-      </address>
-      <address>
-        <strong>Srinagar · Dalake Ghat</strong>
+        <strong>Kashmir · Srinagar</strong>
         Dalake Ghat 2, Below SBI Bank,<br>
-        Srinagar, Jammu &amp; Kashmir.
+        Srinagar, Kashmir.
       </address>
       <address>
-        <strong>New Delhi · Lajpat Nagar</strong>
+        <strong>New Delhi</strong>
         Lajpat Nagar 2, C-93,<br>
         New Delhi.
+      </address>
+      <address>
+        <strong>Main Office</strong>
+        Buchpora Chowk, Sarfia Colony —<br>
+        Main Office.
       </address>
     </div>
 
@@ -1571,7 +1700,7 @@ footer{
     </div>
     <div>© 1960–2026 · Srinagar, Kashmir</div>
     <div class="footer-address">
-      Buchpora Chowk, Sarfia Colony · Dalake Ghat 2, Below SBI Bank, Srinagar · Lajpat Nagar 2, C-93, New Delhi
+      Srinagar — Dalake Ghat 2, Below SBI Bank · New Delhi — Lajpat Nagar 2, C-93 · Buchpora Chowk, Sarfia Colony — Main Office
     </div>
   </div>
 </footer>
