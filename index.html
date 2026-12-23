@@ -1,608 +1,400 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>House of Hakak — Luxury Pashmina, Custom Atelier & Saffron | Est. 1960</title>
-<meta name="description" content="House of Hakak — Authentic Pashmina, Heritage Shawl Buyback, Bespoke Custom Shawls, Pashmina Spa Care, Leadership, 25k+ Artisan Network, and Certified Saffron.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>HKSHAWLS | A Luxury of Its Own Since 1960</title>
+<meta name="description" content="HKSHAWLS, a Kashmiri heritage house established in 1960. Discover our family legacy, craftsmanship and private appointments in Srinagar, Kashmir.">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  :root {
-    --bg-main: #F4F1EA;
-    --bg-card: rgba(255, 255, 255, 0.92);
-    --bg-accent: #EBE5D8;
-    --text-primary: #1C1917;
-    --text-muted: #57534E;
-    --text-light: #78716C;
-    --accent-gold: #B8860B;
-    --accent-river: #2B4C5E;
-    --border-light: #D6CEBE;
-    --border-subtle: #E2DACB;
-    --font-heading: 'Cormorant Garamond', serif;
-    --font-body: 'Montserrat', sans-serif;
-    --transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+:root {
+  --cream:#f5f1e9;
+  --paper:#fffdf8;
+  --ink:#211e1a;
+  --muted:#70685d;
+  --gold:#a9854d;
+  --line:#ded5c6;
+  --blue:#304956;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Montserrat',Arial,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.8}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,90%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,241,233,.97);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  min-height:85px;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
+}
+.logo{font:500 2rem var(--serif);letter-spacing:.13em}
+.logo small{
+  display:block;font:500 .58rem var(--sans);
+  letter-spacing:.27em;color:var(--muted);text-align:center;
+}
+nav{display:flex;gap:22px;align-items:center}
+nav a{
+  font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);
+}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);padding:9px 13px}
+
+.hero{
+  min-height:650px;display:grid;place-items:center;
+  text-align:center;
+  background:linear-gradient(rgba(20,25,24,.55),rgba(20,25,24,.4)),
+  url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-inner{padding:110px 20px;color:white;max-width:900px}
+.kicker{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:#e4cda6}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12}
+.hero h1{font-size:clamp(3.5rem,8vw,6.8rem);margin:22px 0}
+.hero p{font-size:.95rem;letter-spacing:.06em;max-width:620px;margin:0 auto 30px;color:#f2eee7}
+
+.btn{
+  display:inline-block;padding:14px 27px;border:1px solid currentColor;
+  font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+  transition:.25s;cursor:pointer;
+}
+.btn-light{color:white}
+.btn-light:hover{background:white;color:var(--ink)}
+.btn-dark{background:var(--ink);color:white;border-color:var(--ink)}
+.btn-dark:hover{background:transparent;color:var(--ink)}
+
+section{padding:100px 0;border-bottom:1px solid var(--line)}
+.section-head{text-align:center;max-width:760px;margin:0 auto 55px}
+.section-head h2{font-size:clamp(2.5rem,5vw,4rem);margin:12px 0 17px}
+.section-head p,.copy p{color:var(--muted);font-size:.92rem}
+.eyebrow{color:var(--gold);font-size:.66rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+
+.intro,.leadership,.visit{background:var(--paper)}
+.intro-grid,.legacy-grid,.visit-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;
+}
+.intro-art{
+  min-height:440px;
+  background:url('https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=1200&q=85') center/cover;
+}
+.copy h2{font-size:clamp(2.5rem,4vw,3.8rem);margin:15px 0 22px}
+.copy p+p{margin-top:15px}
+
+.legacy-grid{grid-template-columns:.85fr 1.15fr}
+.legacy-photo{padding:12px;background:var(--paper);border:1px solid var(--line)}
+.legacy-photo img{
+  width:100%;max-height:540px;object-fit:cover;filter:grayscale(100%);
+}
+.legacy-copy h2{font-size:clamp(2.5rem,5vw,4.2rem);margin:15px 0 20px}
+.legacy-copy p{color:var(--muted);font-size:.94rem}
+.quote{font:italic 1.5rem var(--serif);color:var(--gold);margin-top:25px}
+
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person{
+  border:1px solid var(--line);padding:30px 20px;
+  background:var(--cream);text-align:center;
+}
+.person .role{
+  font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);font-weight:600;
+}
+.person h3{font-size:1.9rem;margin:12px 0 8px}
+.person p{font-size:.82rem;color:var(--muted)}
+
+.craft-band{background:var(--blue);color:white;text-align:center}
+.craft-band h2{font-size:clamp(2.5rem,5vw,4rem);margin:15px 0}
+.craft-band p{max-width:720px;margin:auto;color:#e4e8e8;font-size:.9rem}
+
+.visit-image{
+  min-height:470px;
+  background:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85') center/cover;
+}
+
+.booking{background:var(--cream);border:1px solid var(--line);padding:35px}
+.booking h3{font-size:2.1rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+label{
+  display:block;font-size:.65rem;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:600;margin-bottom:7px;
+}
+input,select,textarea{
+  width:100%;padding:13px 14px;border:1px solid var(--line);
+  background:#fffdf9;font:.85rem var(--sans);color:var(--ink);
+}
+textarea{min-height:105px;resize:vertical}
+.booking button{width:100%;margin-top:5px}
+.note{font-size:.72rem;color:var(--muted);margin-top:12px}
+
+.contact{text-align:center}
+.contact h2{font-size:3.5rem;margin:12px 0}
+footer{
+  padding:35px 0;text-align:center;background:#211e1a;
+  color:#e8dfd1;font-size:.65rem;letter-spacing:.12em;
+}
+footer span{display:block;color:#b9aa94;margin-top:7px}
+
+@media(max-width:850px){
+  nav{
+    display:none;position:absolute;top:85px;left:0;right:0;
+    background:var(--cream);padding:20px 5%;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.8;
-    overflow-x: hidden;
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(43, 76, 94, 0.05) 0%, transparent 70%),
-      radial-gradient(circle at 0% 100%, rgba(184, 134, 11, 0.04) 0%, transparent 50%);
-  }
-  a { text-decoration: none; color: inherit; transition: var(--transition); }
-  img { max-width: 100%; display: block; }
-  button { font-family: var(--font-body); cursor: pointer; }
-
-  .container { max-width: 1280px; margin: 0 auto; padding: 0 5vw; position: relative; z-index: 2; }
-  
-  .sub-heading {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--accent-gold); margin-bottom: 12px; display: block;
-  }
-
-  h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; color: var(--text-primary); line-height: 1.2; }
-
-  .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
-    background: var(--text-primary); color: #FFFFFF; padding: 16px 36px; border: 1px solid var(--text-primary);
-    transition: var(--transition);
-  }
-  .btn-primary:hover { background: transparent; color: var(--text-primary); transform: translateY(-2px); }
-
-  .btn-secondary {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
-    background: transparent; color: var(--text-primary); padding: 16px 36px; border: 1px solid var(--text-primary);
-    transition: var(--transition);
-  }
-  .btn-secondary:hover { background: var(--text-primary); color: #FFFFFF; transform: translateY(-2px); }
-
-  .btn-icon {
-    background: transparent; border: 1px solid var(--border-light); padding: 10px 20px;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: var(--transition);
-  }
-  .btn-icon:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-
-  /* Background Effects */
-  .river-flow-bg {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(90deg, rgba(43, 76, 94, 0) 0%, rgba(43, 76, 94, 0.03) 50%, rgba(43, 76, 94, 0) 100%);
-    background-size: 200% 100%; animation: flowWater 12s linear infinite; pointer-events: none;
-  }
-  @keyframes flowWater { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-  .loom-threads {
-    position: absolute; inset: 0; pointer-events: none; opacity: 0.12;
-    background-image: repeating-linear-gradient(90deg, var(--border-light) 0px, var(--border-light) 1px, transparent 1px, transparent 40px);
-  }
-
-  /* Header */
-  header.site-header {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 5vw;
-    background: rgba(244, 241, 234, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid transparent;
-    transition: var(--transition);
-  }
-  header.site-header.scrolled { padding: 14px 5vw; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--border-subtle); box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
-  .nav-wrapper { display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 0 auto; }
-  .brand-logo .title { font-family: var(--font-heading); font-size: 1.8rem; font-weight: 500; letter-spacing: 0.05em; line-height: 1; }
-  .brand-logo .subtitle { font-size: 0.55rem; letter-spacing: 0.3em; color: var(--text-light); text-transform: uppercase; margin-top: 4px; }
-  nav.nav-menu { display: flex; gap: 20px; }
-  nav.nav-menu a { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
-  nav.nav-menu a:hover { color: var(--text-primary); }
-
-  /* Hero */
-  .hero-clean {
-    position: relative; padding-top: 170px; padding-bottom: 110px;
-    background: linear-gradient(180deg, rgba(244, 241, 234, 0.4) 0%, rgba(235, 229, 216, 0.8) 100%),
-                url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-    background-blend-mode: overlay; border-bottom: 1px solid var(--border-subtle);
-  }
-  .hero-title-area { text-align: center; max-width: 850px; margin: 0 auto; position: relative; z-index: 2; }
-  .hero-title-area h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); margin-bottom: 16px; font-weight: 300; }
-  .hero-title-area p { color: var(--text-muted); font-size: 1.1rem; font-weight: 300; max-width: 680px; margin: 0 auto; }
-
-  /* Sections Grid */
-  .feature-form-section { padding: 100px 0; background: var(--bg-card); border-bottom: 1px solid var(--border-subtle); position: relative; }
-  .form-grid-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-  .custom-form { background: var(--bg-main); border: 1px solid var(--border-light); padding: 40px; border-radius: 4px; }
-  .form-group { margin-bottom: 20px; }
-  .form-group label { display: block; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; color: var(--text-primary); font-weight: 600; }
-  .form-group input, .form-group select, .form-group textarea {
-    width: 100%; padding: 14px; background: #FFFFFF; border: 1px solid var(--border-subtle);
-    font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary); outline: none;
-  }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-gold); }
-
-  /* Legacy Section */
-  .legacy-clean { padding: 110px 0; background: var(--bg-main); border-bottom: 1px solid var(--border-subtle); }
-  .legacy-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: center; }
-  .legacy-image-frame { padding: 12px; background: #FFFFFF; border: 1px solid var(--border-light); }
-  .legacy-image-frame img { width: 100%; filter: grayscale(100%); transition: filter 0.5s ease; }
-  .legacy-image-frame:hover img { filter: grayscale(0%); }
-
-  /* Catalog */
-  .gallery-clean { padding: 110px 0; background: var(--bg-main); }
-  .filter-bar { display: flex; justify-content: center; gap: 1rem; margin-bottom: 40px; }
-  .filter-btn { background: transparent; border: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 16px; color: var(--text-muted); border-bottom: 2px solid transparent; }
-  .filter-btn.active, .filter-btn:hover { color: var(--text-primary); border-color: var(--accent-gold); }
-  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-  .product-card { background: #FFFFFF; border: 1px solid var(--border-subtle); padding: 16px; display: flex; flex-direction: column; transition: var(--transition); }
-  .product-card:hover { border-color: var(--accent-gold); transform: translateY(-4px); }
-  .product-card .img-box { aspect-ratio: 4/5; overflow: hidden; background: #EFECE6; }
-  .product-card .img-box img { width: 100%; height: 100%; object-fit: cover; }
-  .product-info { text-align: center; padding: 18px 10px 10px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-
-  /* Shopping Cart Drawer */
-  .cart-drawer { position: fixed; top: 0; right: -420px; width: 420px; height: 100vh; background: #FFFFFF; border-left: 1px solid var(--border-light); z-index: 2000; display: flex; flex-direction: column; transition: var(--transition); }
-  .cart-drawer.open { right: 0; }
-  .cart-header { padding: 24px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
-  .cart-items { flex: 1; padding: 24px; overflow-y: auto; }
-  .cart-footer { padding: 24px; border-top: 1px solid var(--border-subtle); background: var(--bg-main); }
-
-  /* Responsive Design */
-  @media (max-width: 1024px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } .form-grid-layout, .legacy-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 768px) { nav.nav-menu { display: none; } .gallery-grid { grid-template-columns: 1fr; } .cart-drawer { width: 100%; right: -100%; } }
+  .nav.open nav{display:flex}
+  .menu{display:block}
+  .intro-grid,.legacy-grid,.visit-grid{grid-template-columns:1fr;gap:35px}
+  .people{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  section{padding:75px 0}
+  .people{grid-template-columns:1fr}
+  .booking{padding:23px}
+  .logo{font-size:1.7rem}
+  .hero{min-height:540px}
+}
 </style>
 </head>
+
 <body>
 
-<!-- HEADER -->
-<header class="site-header" id="siteHeader">
-  <div class="nav-wrapper">
-    <a href="#top" class="brand-logo">
-      <div class="title">House of Hakak</div>
-      <div class="subtitle">Srinagar · Est. 1960</div>
-    </a>
-    <nav class="nav-menu">
-      <a href="#about">Legacy</a>
-      <a href="#team">Leadership</a>
-      <a href="#custom">Design Shawl</a>
-      <a href="#spa">Wash Spa</a>
-      <a href="#buyback">Sell Heritage</a>
-      <a href="#careers">Careers (25k+)</a>
-      <a href="#pashmina">Catalog</a>
-    </nav>
-    <button class="btn-icon" id="cartToggleBtn">Bag (<span id="cartCount">0</span>)</button>
-  </div>
+<header>
+ <div class="container nav" id="nav">
+  <a class="logo" href="#home">
+    HKSHAWLS
+    <small>SRINAGAR · EST. 1960</small>
+  </a>
+  <nav>
+   <a href="#legacy">Our Legacy</a>
+   <a href="#family">Our Family</a>
+   <a href="#craft">Our Heritage</a>
+   <a href="#visit">Visit Us</a>
+   <a href="#appointment">Appointments</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">MENU</button>
+ </div>
 </header>
 
-<!-- HERO -->
-<section class="hero-clean" id="top">
-  <div class="river-flow-bg"></div>
-  <div class="loom-threads"></div>
-  <div class="container">
-    <div class="hero-title-area">
-      <span class="sub-heading">Kashmiri Atelier · Woven by the Jhelum</span>
-      <h1>Authentic Pashmina &amp; Saffron</h1>
-      <p>Custom atelier embroidery, organic restoration washing, heritage buybacks, and an interconnected network of over 25,000+ Kashmiri artisans.</p>
-    </div>
-  </div>
+<main>
+
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="kicker">A Kashmiri Heritage House · Srinagar</div>
+  <h1>A Luxury of Its Own</h1>
+  <p>Since 1960 — a family legacy rooted in the artistry, culture and enduring traditions of Kashmir.</p>
+  <a class="btn btn-light" href="#legacy">Discover Our Legacy</a>
+ </div>
 </section>
 
-<!-- 1. BESPOKE CUSTOM ATELIER (DESIGN YOUR SHAWL YOURSELF) -->
-<section class="feature-form-section" id="custom">
-  <div class="loom-threads"></div>
-  <div class="container">
-    <div class="form-grid-layout">
-      <div>
-        <span class="sub-heading">Atelier Service 01</span>
-        <h2>Design Your Custom Shawl Yourself</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">Collaborate directly with our master Sozni needlework artisans in Srinagar. Select your preferred yarn weave density, organic vegetable dyes, initials monogramming, or bespoke Kani border motifs.</p>
-        <ul style="color: var(--text-muted); padding-left: 20px; line-height: 2;">
-          <li>100% Pure Certified Changthangi Grade-A Pashmina</li>
-          <li>Hand-dyed in organic Kashmiri botanical dyes</li>
-          <li>Custom family crests, wedding trousseaus &amp; monograms</li>
-        </ul>
-      </div>
-      <div class="custom-form">
-        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Design Inquiry Form</h3>
-        <form onsubmit="handleCustomSubmit(event)">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" id="customName" placeholder="Your Name" required>
-          </div>
-          <div class="form-group">
-            <label>Customization Type</label>
-            <select id="customType">
-              <option>Full Needlework Sozni Embroidery Shawl</option>
-              <option>Custom Monogram Stole</option>
-              <option>Wedding Bridal Trousseau Pair</option>
-              <option>Custom Kani Border Pattern</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Design Notes / Color Preferences</label>
-            <textarea id="customNotes" rows="3" placeholder="Describe your preferred shades, initials, or motifs..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary" style="width: 100%;">Submit Custom Request via WhatsApp</button>
-        </form>
-      </div>
-    </div>
+<section class="intro">
+ <div class="container intro-grid">
+  <div class="intro-art"></div>
+  <div class="copy">
+   <span class="eyebrow">The House of HKSHAWLS</span>
+   <h2>More Than a Name.<br>A Living Heritage.</h2>
+   <p>Established in Srinagar in 1960, HKSHAWLS carries forward a family story shaped by generations of connection to Kashmir's textile traditions and craftsmanship.</p>
+   <p>Our identity is built on heritage, personal relationships and an appreciation for the skill and artistry that make Kashmiri craft distinctive.</p>
+   <a class="btn btn-dark" href="#family">Meet Our Family</a>
   </div>
+ </div>
 </section>
 
-<!-- 2. PASHMINA SPA & WASHING SERVICE (WASH YOUR SHAWL) -->
-<section class="feature-form-section" id="spa" style="background: var(--bg-main);">
-  <div class="river-flow-bg"></div>
-  <div class="container">
-    <div class="form-grid-layout">
-      <div class="custom-form">
-        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Book Shawl Wash &amp; Spa</h3>
-        <form onsubmit="handleSpaSubmit(event)">
-          <div class="form-group">
-            <label>Phone / WhatsApp Number</label>
-            <input type="tel" id="spaPhone" placeholder="+91 00000 00000" required>
-          </div>
-          <div class="form-group">
-            <label>Service Needed</label>
-            <select id="spaService">
-              <option>Organic Herbal Wash &amp; Conditioning</option>
-              <option>Sozni Embroidery Restoration &amp; Darning</option>
-              <option>Fringe Refinishing &amp; Moth Care</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Pickup Location / City</label>
-            <input type="text" id="spaCity" placeholder="Srinagar, Delhi, Mumbai, etc." required>
-          </div>
-          <button type="submit" class="btn-primary" style="width: 100%;">Schedule Doorstep Pickup</button>
-        </form>
-      </div>
-      <div>
-        <span class="sub-heading">Atelier Service 02</span>
-        <h2>Restoration &amp; Organic Wash Spa</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">Pure cashmere and Pashmina require gentle organic care. Standard dry cleaners use harsh synthetic solvents that strip delicate cashmere fibers of natural lanolin oils.</p>
-        <p style="color: var(--text-muted);">Our traditional Srinagar spa cleanses and restores delicate heritage shawls using pure mountain water, organic reetha soaps, and expert darning artisans.</p>
-      </div>
-    </div>
+<section id="legacy">
+ <div class="container legacy-grid">
+  <div class="legacy-photo">
+   <!-- Keep your existing grandfather photo in this location -->
+   <img src="assets/habibulal-hakak.jpg" alt="Late Habibullah Hakak, founder of HKSHAWLS">
   </div>
+  <div class="legacy-copy">
+   <span class="eyebrow">Our Founder's Legacy</span>
+   <h2>Remembering<br>Habibullah Hakak</h2>
+   <p>Founded in 1960 by the late Habibullah Hakak, HKSHAWLS began with a vision grounded in the heritage and craftsmanship of Kashmir. His name remains at the heart of our story and continues to inspire the generations carrying the family legacy forward.</p>
+   <div class="quote">“A legacy is not only what we inherit, but what we preserve and pass on.”</div>
+  </div>
+ </div>
 </section>
 
-<!-- 3. SELL YOUR HERITAGE SHAWL -->
-<section class="feature-form-section" id="buyback">
-  <div class="loom-threads"></div>
-  <div class="container">
-    <div class="form-grid-layout">
-      <div>
-        <span class="sub-heading">Atelier Service 03</span>
-        <h2>Sell Your Vintage Heritage Pashmina</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">Do you own vintage Kashmiri Jamawar, antique Kani, or heirloom needlework shawls passed down through generations? House of Hakak evaluates vintage textiles for weave age, craft purity, and historical value.</p>
-        <p style="color: var(--text-muted);">We offer fair valuation buybacks or store exchange credits towards our modern collections.</p>
-      </div>
-      <div class="custom-form">
-        <h3 style="font-size: 1.8rem; margin-bottom: 20px;">Heritage Valuation Inquiry</h3>
-        <form onsubmit="handleSellSubmit(event)">
-          <div class="form-group">
-            <label>Your Name</label>
-            <input type="text" id="sellName" placeholder="Full Name" required>
-          </div>
-          <div class="form-group">
-            <label>Approximate Age of Shawl</label>
-            <select id="sellAge">
-              <option>10–25 Years Old</option>
-              <option>25–50 Years Old</option>
-              <option>50+ Years (Antique Heirloom)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Shawl Details &amp; Condition</label>
-            <textarea id="sellDetails" rows="3" placeholder="Describe the embroidery, dimensions, and condition..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary" style="width: 100%;">Submit for Valuation</button>
-        </form>
-      </div>
-    </div>
+<section class="leadership" id="family">
+ <div class="container">
+  <div class="section-head">
+   <span class="eyebrow">Generations of Continuity</span>
+   <h2>Our Family & Leadership</h2>
+   <p>A family-led heritage house, carrying its founding values into the present and future.</p>
   </div>
+
+  <div class="people">
+   <article class="person">
+    <div class="role">Executive Directorate</div>
+    <h3>Shabir Hakak</h3>
+    <p>Managing Director</p>
+   </article>
+   <article class="person">
+    <div class="role">Executive Directorate</div>
+    <h3>Firdous Hakak</h3>
+    <p>Managing Director</p>
+   </article>
+   <article class="person">
+    <div class="role">Digital Strategy</div>
+    <h3>Er Haseem Hakak</h3>
+    <p>Technical & Marketing Head</p>
+   </article>
+   <article class="person">
+    <div class="role">Operations</div>
+    <h3>Hatim Hakak</h3>
+    <p>Production & Operations Lead</p>
+   </article>
+   <article class="person">
+    <div class="role">Operations</div>
+    <h3>Haadi Hakak</h3>
+    <p>Production & Operations Lead</p>
+   </article>
+   <article class="person">
+    <div class="role">Operations</div>
+    <h3>Fariz Hakak</h3>
+    <p>Production & Operations Lead</p>
+   </article>
+  </div>
+ </div>
 </section>
 
-<!-- 4. CAREERS & 25,000+ ARTISAN NETWORK -->
-<section class="feature-form-section" id="careers" style="background: var(--bg-main);">
-  <div class="river-flow-bg"></div>
-  <div class="container">
-    <div class="form-grid-layout">
-      <div>
-        <span class="sub-heading">Empowering Kashmir's Craft</span>
-        <h2>Over 25,000+ Artisans Connected</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">
-          At House of Hakak, our greatest strength lies in our vast community of master weavers, Sozni needlework artists, Kani craftspeople, and yarn spinners across the Kashmir valley. Over three generations, we have built a network of <strong>over 25,000+ connected artisans</strong>, preserving ancient techniques while ensuring sustainable livelihoods.
-        </p>
-        <p style="color: var(--text-muted); margin-bottom: 25px;">
-          Whether you are a master craftsman looking to showcase your work, a fashion designer, or an e-commerce specialist — DM your CV directly to join our team.
-        </p>
-        
-        <div style="padding: 20px; background: rgba(255, 255, 255, 0.6); border: 1px solid var(--border-light); border-radius: 4px;">
-          <h4 style="font-size: 1rem; margin-bottom: 8px; font-weight: 600; color: var(--accent-gold);">Direct Recruitment Helpline</h4>
-          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px;">
-            💼 <strong>Direct WhatsApp DM:</strong> 
-            <a href="https://wa.me/918899789606?text=Hi%20House%20of%20Hakak,%20I%20would%20like%20to%20DM%20my%20CV." target="_blank" style="color: var(--text-primary); font-weight: 600; text-decoration: underline;">+91 88997 89606</a>
-          </p>
-          <p style="color: var(--text-muted); font-size: 0.88rem;">
-            ✉️ <strong>Email CV:</strong> <span style="color: var(--text-primary); font-weight: 500;">careers@hkshawl.com</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="custom-form">
-        <h3 style="font-size: 1.8rem; margin-bottom: 8px;">DM Your CV / Profile</h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Apply for corporate/design roles or join our 25k+ artisan network.</p>
-        
-        <form onsubmit="handleCareerSubmit(event)">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" id="applicantName" placeholder="Your Name" required>
-          </div>
-          
-          <div class="form-group">
-            <label>Phone / WhatsApp Number</label>
-            <input type="tel" id="applicantPhone" placeholder="+91 00000 00000" required>
-          </div>
-
-          <div class="form-group">
-            <label>Application Category</label>
-            <select id="applicantRole">
-              <option>Master Artisan / Weaver / Sozni Craftsman (Join 25k+ Network)</option>
-              <option>Textile &amp; Fashion Designer</option>
-              <option>E-Commerce &amp; Social Media Specialist</option>
-              <option>Retail Boutique Manager</option>
-              <option>Quality &amp; Authenticity Inspector</option>
-              <option>General Application / Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label>Link to CV / Portfolio / Experience Details</label>
-            <textarea id="applicantDetails" rows="3" placeholder="Paste LinkedIn/Google Drive link, or summarize your experience..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary" style="width: 100%;">DM Your CV via WhatsApp</button>
-        </form>
-      </div>
-    </div>
-  </div>
+<section class="craft-band" id="craft">
+ <div class="container">
+  <span class="eyebrow">The Spirit of Kashmir</span>
+  <h2>Rooted in Craft.<br>Guided by Heritage.</h2>
+  <p>For generations, Kashmiri artistry has been expressed through patience, skill and attention to detail. We honour the people, traditions and cultural knowledge behind this enduring heritage.</p>
+ </div>
 </section>
 
-<!-- 5. MANAGEMENT & EXECUTIVE LEADERSHIP -->
-<section class="feature-form-section" id="team" style="background: #FFFFFF;">
-  <div class="loom-threads"></div>
-  <div class="container">
-    
-    <div style="text-align: center; max-width: 700px; margin: 0 auto 60px;">
-      <span class="sub-heading">Governance &amp; Direction</span>
-      <h2>Management &amp; Executive Leadership</h2>
-      <p style="color: var(--text-muted);">Carrying forward the vision of late Habibullah Hakak, combining decades of craft heritage with modern technical and operational excellence.</p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
-      
-      <!-- Managing Directors -->
-      <div style="background: var(--bg-main); border: 1px solid var(--border-light); padding: 32px; text-align: center;">
-        <span style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600;">Executive Directorate</span>
-        <h3 style="font-size: 1.6rem; margin: 10px 0 6px;">Shabir &amp; Firdous Hakak</h3>
-        <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Managing Directors</p>
-        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">Steering overarching strategic growth, international partnerships, and overall brand heritage across decades of excellence.</p>
-      </div>
-
-      <!-- Tech & Marketing -->
-      <div style="background: var(--bg-main); border: 1px solid var(--border-light); padding: 32px; text-align: center;">
-        <span style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600;">Digital Strategy</span>
-        <h3 style="font-size: 1.6rem; margin: 10px 0 6px;">Er Haseem Hakak</h3>
-        <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Technical &amp; Marketing Head</p>
-        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">Spearheading global e-commerce infrastructure, digital marketing strategy, and modernizing artisan outreach platforms.</p>
-      </div>
-
-      <!-- Production & Ops - Hatim -->
-      <div style="background: var(--bg-main); border: 1px solid var(--border-light); padding: 32px; text-align: center;">
-        <span style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600;">Operations</span>
-        <h3 style="font-size: 1.6rem; margin: 10px 0 6px;">Hatim Hakak</h3>
-        <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Production &amp; Operation Lead</p>
-        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">Overseeing raw Changthangi Pashmina procurement, handloom quality assurance, and artisan coordination.</p>
-      </div>
-
-      <!-- Production & Ops - Haadi -->
-      <div style="background: var(--bg-main); border: 1px solid var(--border-light); padding: 32px; text-align: center;">
-        <span style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600;">Operations</span>
-        <h3 style="font-size: 1.6rem; margin: 10px 0 6px;">Haadi Hakak</h3>
-        <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Production &amp; Operation Lead</p>
-        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">Managing workshop logistics, natural dye processing, and custom artisan order fulfillment.</p>
-      </div>
-
-      <!-- Production & Ops - Fariz -->
-      <div style="background: var(--bg-main); border: 1px solid var(--border-light); padding: 32px; text-align: center;">
-        <span style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-gold); font-weight: 600;">Operations</span>
-        <h3 style="font-size: 1.6rem; margin: 10px 0 6px;">Fariz Hakak</h3>
-        <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Production &amp; Operation Lead</p>
-        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">Directing Sozni needlework finishing, quality inspections, and export supply chain management.</p>
-      </div>
-
-    </div>
+<section class="visit" id="visit">
+ <div class="container visit-grid">
+  <div class="visit-image"></div>
+  <div class="copy">
+   <span class="eyebrow">A Personal Welcome</span>
+   <h2>Visit Our Art Gallery</h2>
+   <p>We welcome guests, collectors, design professionals and international visitors to arrange a personal visit and experience the story of HKSHAWLS.</p>
+   <p>Prefer a meeting elsewhere? You may request an appointment at your preferred location, subject to confirmation.</p>
+   <a class="btn btn-dark" href="#appointment">Arrange a Visit</a>
   </div>
+ </div>
 </section>
 
-<!-- 6. LEGACY SECTION (GRANDFATHER) -->
-<section class="legacy-clean" id="about">
-  <div class="container">
-    <div class="legacy-grid">
-      <div class="legacy-image-frame">
-        <img src="assets/habibulal-hakak.jpg" alt="Habibullah Hakak" onerror="this.src='https://via.placeholder.com/400x500.png?text=Habibullah+Hakak';">
-      </div>
-      <div class="legacy-text">
-        <span class="sub-heading">Lineage &amp; Heritage</span>
-        <h2>Three Generations of Pure Craft</h2>
-        <p>Founded in 1960 by <strong>Habibullah Hakak</strong>, House of Hakak was built on vision, grit, and an unyielding commitment to Kashmiri heritage. Born in Downtown Srinagar, Habibullah Hakak laid down an uncompromising standard of handloom purity that remains untouched to this day.</p>
-      </div>
-    </div>
+<section id="appointment">
+ <div class="container visit-grid">
+  <div class="copy">
+   <span class="eyebrow">By Appointment</span>
+   <h2>Let's Arrange a Meeting</h2>
+   <p>Book a private appointment at our art gallery or request a meeting at your location. Share your preferred date and purpose, and our team will get in touch to confirm availability.</p>
+   <p>Appointments are subject to confirmation.</p>
   </div>
+
+  <form class="booking" onsubmit="sendAppointment(event)">
+   <h3>Request an Appointment</h3>
+
+   <div class="field">
+    <label for="name">Full Name</label>
+    <input id="name" required placeholder="Your name">
+   </div>
+
+   <div class="field">
+    <label for="phone">Phone / WhatsApp</label>
+    <input id="phone" required type="tel" placeholder="+ country code">
+   </div>
+
+   <div class="field">
+    <label for="email">Email Address</label>
+    <input id="email" type="email" placeholder="you@example.com">
+   </div>
+
+   <div class="field">
+    <label for="meeting">Appointment Preference</label>
+    <select id="meeting">
+     <option>At our art gallery / place</option>
+     <option>At my preferred location</option>
+     <option>Online meeting</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="date">Preferred Date</label>
+    <input id="date" type="date" required>
+   </div>
+
+   <div class="field">
+    <label for="purpose">Purpose of Visit</label>
+    <select id="purpose">
+     <option>Heritage and craftsmanship introduction</option>
+     <option>Private consultation</option>
+     <option>Wholesale / international business enquiry</option>
+     <option>Design or collaboration discussion</option>
+     <option>Other</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="details">Additional Details</label>
+    <textarea id="details" placeholder="Tell us about your request..."></textarea>
+   </div>
+
+   <button class="btn btn-dark" type="submit">
+    Send Appointment Request via WhatsApp
+   </button>
+   <p class="note">Your appointment is not confirmed until our team responds.</p>
+  </form>
+ </div>
 </section>
 
-<!-- 7. CATALOG -->
-<section class="gallery-clean" id="pashmina">
-  <div class="container">
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterCatalog('all', this)">All Items</button>
-      <button class="filter-btn" onclick="filterCatalog('pashmina', this)">Pashmina</button>
-      <button class="filter-btn" onclick="filterCatalog('saffron', this)">Saffron</button>
-    </div>
-    <div class="gallery-grid" id="productGrid"></div>
-  </div>
+<section class="contact" id="contact">
+ <div class="container">
+  <span class="eyebrow">Connect With Us</span>
+  <h2>HKSHAWLS</h2>
+  <p>A Luxury of Its Own Since 1960</p>
+  <p style="color:var(--muted);margin:15px 0 25px">
+   Srinagar, Jammu & Kashmir, India
+  </p>
+  <a class="btn btn-dark" href="https://wa.me/918899789606" target="_blank">
+   Contact Us on WhatsApp
+  </a>
+ </div>
 </section>
 
-<!-- SHOPPING CART DRAWER -->
-<aside class="cart-drawer" id="cartDrawer">
-  <div class="cart-header">
-    <h3>Your Bag</h3>
-    <button onclick="closeCart()" style="background:none; border:none; font-size:1.8rem; cursor:pointer;">&times;</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-footer">
-    <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:600;">
-      <span>Total</span>
-      <span id="cartSubtotal">$0.00</span>
-    </div>
-    <button onclick="checkoutWhatsApp()" class="btn-primary" style="width:100%; text-align:center;">Checkout via WhatsApp</button>
-  </div>
-</aside>
+</main>
 
-<!-- FOOTER -->
 <footer>
-  <div class="container" style="text-align:center; padding: 40px 0;">
-    <p>&copy; HOUSE OF HAKAK · EST. 1960 BY HABIBULLAH HAKAK · SRINAGAR &amp; NEW DELHI</p>
-  </div>
+ HKSHAWLS · A LUXURY OF ITS OWN SINCE 1960
+ <span>SRINAGAR · JAMMU & KASHMIR · INDIA</span>
 </footer>
 
 <script>
-  // Products Dataset
-  const products = [
-    { id: 1, name: "Silver Medallion Stole", category: "pashmina", craft: "Pure Pashmina", price: 650, img: "assets/pashmina-1.jpg" },
-    { id: 2, name: "Multicolour Kani Paisley", category: "pashmina", craft: "Traditional Kani Weave", price: 850, img: "assets/pashmina-2.jpg" },
-    { id: 3, name: "Pink Floral Border Pashmina", category: "pashmina", craft: "Needlework Sozni", price: 720, img: "assets/pashmina-3.jpg" },
-    { id: 4, name: "Beige Repeat Pattern Stole", category: "pashmina", craft: "Fine Wool Blend", price: 450, img: "assets/pashmina-4.jpg" },
-    { id: 5, name: "Royal Kalamkari Pashmina", category: "pashmina", craft: "Hand-Painted Art", price: 980, img: "assets/pashmina-5.jpg" },
-    { id: 6, name: "Pamposh Organic Saffron (10g)", category: "saffron", craft: "Pampore Mongra", price: 120, img: "assets/saffron.jpg" }
-  ];
+function sendAppointment(event) {
+ event.preventDefault();
 
-  let cart = [];
+ const get = id => document.getElementById(id).value.trim();
 
-  // Render Product Catalog
-  function renderProducts(filter = 'all') {
-    const grid = document.getElementById('productGrid');
-    grid.innerHTML = '';
-    const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-    filtered.forEach(p => {
-      const card = document.createElement('div');
-      card.className = 'product-card';
-      card.innerHTML = `
-        <div class="img-box"><img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x500.png?text=${encodeURIComponent(p.name)}';"></div>
-        <div class="product-info">
-          <div>
-            <h3>${p.name}</h3>
-            <span style="font-style:italic; color:var(--text-muted); display:block; margin-bottom:8px;">${p.craft}</span>
-            <div style="font-weight:600; color:var(--accent-gold); margin-bottom:12px;">$${p.price}.00</div>
-          </div>
-          <button class="btn-secondary" style="width:100%;" onclick="addToCart(${p.id})">Add to Bag</button>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
+ const message =
+ `Appointment Request – HKSHAWLS
+Name: ${get('name')}
+Phone: ${get('phone')}
+Email: ${get('email') || 'Not provided'}
+Preference: ${get('meeting')}
+Preferred date: ${get('date')}
+Purpose: ${get('purpose')}
+Details: ${get('details') || 'None'}`;
 
-  function filterCatalog(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderProducts(cat);
-  }
-
-  // Cart Functions
-  function addToCart(id) { cart.push(products.find(p => p.id === id)); updateCart(); openCart(); }
-  function removeFromCart(i) { cart.splice(i, 1); updateCart(); }
-
-  function updateCart() {
-    document.getElementById('cartCount').textContent = cart.length;
-    const container = document.getElementById('cartItems');
-    if (cart.length === 0) {
-      container.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">Your bag is empty.</p>';
-      document.getElementById('cartSubtotal').textContent = '$0.00';
-      return;
-    }
-    container.innerHTML = '';
-    let total = 0;
-    cart.forEach((item, i) => {
-      total += item.price;
-      const el = document.createElement('div');
-      el.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;';
-      el.innerHTML = `<div><h4>${item.name}</h4><span style="color:var(--text-muted);">$${item.price}.00</span></div><button onclick="removeFromCart(${i})" style="color:red; background:none; border:none; cursor:pointer;">Remove</button>`;
-      container.appendChild(el);
-    });
-    document.getElementById('cartSubtotal').textContent = `$${total}.00`;
-  }
-
-  function checkoutWhatsApp() {
-    if (cart.length === 0) return alert("Your cart is empty!");
-    const itemsList = cart.map(i => `- ${i.name} ($${i.price})`).join('%0A');
-    const msg = `*Order Inquiry - House of Hakak*%0A%0A${itemsList}`;
-    window.open(`https://wa.me/918899789606?text=${msg}`, '_blank');
-  }
-
-  // Form Handlers
-  function handleCustomSubmit(e) {
-    e.preventDefault();
-    const name = document.getElementById('customName').value;
-    const type = document.getElementById('customType').value;
-    const notes = document.getElementById('customNotes').value;
-    const msg = `*Bespoke Shawl Order*%0A*Name:* ${encodeURIComponent(name)}%0A*Type:* ${encodeURIComponent(type)}%0A*Notes:* ${encodeURIComponent(notes)}`;
-    window.open(`https://wa.me/918899789606?text=${msg}`, '_blank');
-  }
-
-  function handleSpaSubmit(e) {
-    e.preventDefault();
-    const phone = document.getElementById('spaPhone').value;
-    const service = document.getElementById('spaService').value;
-    const city = document.getElementById('spaCity').value;
-    const msg = `*Shawl Spa Booking*%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*City:* ${encodeURIComponent(city)}`;
-    window.open(`https://wa.me/918899789606?text=${msg}`, '_blank');
-  }
-
-  function handleSellSubmit(e) {
-    e.preventDefault();
-    const name = document.getElementById('sellName').value;
-    const age = document.getElementById('sellAge').value;
-    const details = document.getElementById('sellDetails').value;
-    const msg = `*Sell Heritage Shawl*%0A*Name:* ${encodeURIComponent(name)}%0A*Age:* ${encodeURIComponent(age)}%0A*Details:* ${encodeURIComponent(details)}`;
-    window.open(`https://wa.me/918899789606?text=${msg}`, '_blank');
-  }
-
-  function handleCareerSubmit(e) {
-    e.preventDefault();
-    const name = document.getElementById('applicantName').value;
-    const phone = document.getElementById('applicantPhone').value;
-    const role = document.getElementById('applicantRole').value;
-    const details = document.getElementById('applicantDetails').value;
-    const msg = `*Job & Artisan Application*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Category:* ${encodeURIComponent(role)}%0A*CV/Details:* ${encodeURIComponent(details)}`;
-    window.open(`https://wa.me/918899789606?text=${msg}`, '_blank');
-  }
-
-  // Drawer Controls
-  const drawer = document.getElementById('cartDrawer');
-  function openCart() { drawer.classList.add('open'); }
-  function closeCart() { drawer.classList.remove('open'); }
-  document.getElementById('cartToggleBtn').addEventListener('click', openCart);
-
-  // Header Scroll Effect
-  const header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 30); });
-
-  // Initial Load
-  renderProducts();
+ window.open(
+  'https://wa.me/918899789606?text=' + encodeURIComponent(message),
+  '_blank'
+ );
+}
 </script>
+
 </body>
 </html>
