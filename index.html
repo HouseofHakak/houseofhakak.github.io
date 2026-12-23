@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HKSHAWLS — A Wearable Inheritance from Kashmir</title>
-<meta name="description" content="HKSHAWLS, a Kashmiri heritage house since 1960. Pure pashmina, hand-woven in Srinagar. By private appointment.">
+<meta name="description" content="HKSHAWLS, a Kashmiri heritage house since 1960. Pure pashmina, hand-woven in Srinagar. Private appointments in Srinagar and New Delhi.">
+<meta name="theme-color" content="#2e1614">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +23,6 @@
   --ivory:#faf6ef;
   --gold:#b18a51;
   --gold-pale:#d9c29e;
-  --gold-glow:rgba(177,138,81,.16);
   --wine:#4a2422;
   --wine-deep:#2e1614;
   --moss:#2b3b32;
@@ -32,12 +32,22 @@
   --sans:'DM Sans',Arial,sans-serif;
   --ease-out:cubic-bezier(.19,1,.22,1);
   --ease-soft:cubic-bezier(.4,0,.2,1);
+
+  /* Pashmina / Kani-inspired inline motif — no external image */
+  --motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b18a51' stroke-width='1' opacity='.18'%3E%3Cpath d='M60 12c18 12 28 28 28 46 0 20-14 34-28 46-14-12-28-26-28-46 0-18 10-34 28-46z'/%3E%3Cpath d='M60 30c10 8 16 18 16 28 0 12-8 22-16 30-8-8-16-18-16-30 0-10 6-20 16-28z'/%3E%3Ccircle cx='60' cy='58' r='5'/%3E%3C/g%3E%3Cg fill='%23b18a51' opacity='.14'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='108' cy='12' r='2'/%3E%3Ccircle cx='12' cy='108' r='2'/%3E%3Ccircle cx='108' cy='108' r='2'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:86px;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
 body{
-  background:var(--paper);
+  background-color:var(--paper);
+  background-image:var(--motif);
+  background-size:150px 150px;
   color:var(--ink);
   font-family:var(--sans);
   font-weight:300;
@@ -68,8 +78,6 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spa
 }
 .eyebrow-light{color:var(--gold-pale)}
 
-.serif-italic{font-style:italic;font-family:var(--serif)}
-
 /* ============================================================
    TOPLINE
    ============================================================ */
@@ -77,11 +85,12 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spa
   background:var(--wine-deep);
   color:var(--gold-pale);
   text-align:center;
-  padding:10px 16px;
-  font-size:.58rem;
-  letter-spacing:.28em;
+  padding:10px 14px;
+  font-size:.55rem;
+  letter-spacing:.22em;
   text-transform:uppercase;
   font-weight:400;
+  line-height:1.6;
 }
 
 /* ============================================================
@@ -89,7 +98,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spa
    ============================================================ */
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(243,236,225,.92);
+  background:rgba(243,236,225,.94);
   backdrop-filter:blur(18px) saturate(1.1);
   -webkit-backdrop-filter:blur(18px) saturate(1.1);
   border-bottom:1px solid var(--line);
@@ -102,7 +111,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:24px;
+  gap:18px;
 }
 
 .logo{
@@ -121,8 +130,8 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 .logo-sub{
   font-family:var(--sans);
-  font-size:.5rem;
-  letter-spacing:.34em;
+  font-size:.48rem;
+  letter-spacing:.3em;
   text-transform:uppercase;
   color:var(--gold);
   margin-top:6px;
@@ -131,7 +140,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .nav-links{
   display:flex;
   align-items:center;
-  gap:clamp(16px,2.2vw,30px);
+  gap:clamp(14px,1.9vw,26px);
   list-style:none;
 }
 .nav-links a{
@@ -167,7 +176,9 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 
 .menu-toggle{
   display:none;
-  background:none;border:1px solid var(--line);
+  background:none;
+  border:1px solid var(--line);
+  min-height:44px;
   padding:10px 14px;
   font-family:var(--sans);
   font-size:.55rem;
@@ -210,13 +221,13 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   content:'';
   position:absolute;inset:0;
   background:
-    linear-gradient(to top, rgba(28,22,18,.92) 0%, rgba(28,22,18,.45) 40%, rgba(28,22,18,.15) 70%, rgba(28,22,18,.3) 100%),
-    linear-gradient(to right, rgba(28,22,18,.5) 0%, transparent 55%);
+    linear-gradient(to top, rgba(28,22,18,.94) 0%, rgba(28,22,18,.48) 42%, rgba(28,22,18,.16) 72%, rgba(28,22,18,.32) 100%),
+    linear-gradient(to right, rgba(28,22,18,.52) 0%, transparent 58%);
 }
 
 .hero-frame{
   position:absolute;
-  inset:clamp(14px,2.4vw,28px);
+  inset:clamp(12px,2.4vw,28px);
   border:1px solid rgba(217,194,158,.22);
   z-index:2;
   pointer-events:none;
@@ -228,33 +239,32 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   padding:clamp(80px,14vh,160px) 0 clamp(60px,10vh,100px);
 }
 
-.hero-inner{
-  max-width:820px;
-}
+.hero-inner{max-width:820px}
 
 .hero-kicker{
-  font-size:.6rem;
-  letter-spacing:.36em;
+  font-size:.58rem;
+  letter-spacing:.32em;
   text-transform:uppercase;
   color:var(--gold-pale);
-  margin-bottom:28px;
+  margin-bottom:24px;
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:14px;
 }
 .hero-kicker::before{
   content:'';
-  width:36px;height:1px;
+  width:32px;height:1px;
   background:var(--gold);
+  flex-shrink:0;
 }
 
 .hero h1{
-  font-size:clamp(3.6rem,8.5vw,8rem);
+  font-size:clamp(3.2rem,8.5vw,8rem);
   font-weight:300;
   color:var(--ivory);
   line-height:.94;
   letter-spacing:-.02em;
-  margin-bottom:28px;
+  margin-bottom:24px;
   text-wrap:balance;
 }
 .hero h1 em{
@@ -263,11 +273,11 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 .hero-lede{
-  font-size:clamp(.9rem,1.1vw,1.02rem);
+  font-size:clamp(.88rem,1.1vw,1.02rem);
   line-height:1.9;
   color:rgba(250,246,239,.78);
   max-width:540px;
-  margin-bottom:40px;
+  margin-bottom:34px;
   font-weight:300;
   letter-spacing:.01em;
 }
@@ -275,7 +285,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .hero-actions{
   display:flex;
   flex-wrap:wrap;
-  gap:14px;
+  gap:12px;
 }
 
 .btn{
@@ -283,9 +293,10 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   align-items:center;
   justify-content:center;
   gap:10px;
-  padding:15px 30px;
+  min-height:48px;
+  padding:15px 28px;
   font-family:var(--sans);
-  font-size:.6rem;
+  font-size:.58rem;
   font-weight:500;
   letter-spacing:.2em;
   text-transform:uppercase;
@@ -293,7 +304,8 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   cursor:pointer;
   transition:.4s var(--ease-soft);
   background:none;
-  line-height:1;
+  line-height:1.2;
+  text-align:center;
 }
 .btn-gold{
   background:var(--gold);
@@ -323,7 +335,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 
 .hero-scroll{
   position:absolute;
-  bottom:clamp(30px,5vh,50px);
+  bottom:clamp(26px,5vh,50px);
   left:50%;
   transform:translateX(-50%);
   z-index:4;
@@ -332,8 +344,8 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   align-items:center;
   gap:10px;
   color:rgba(250,246,239,.45);
-  font-size:.5rem;
-  letter-spacing:.24em;
+  font-size:.48rem;
+  letter-spacing:.22em;
   text-transform:uppercase;
 }
 .hero-scroll::after{
@@ -348,21 +360,19 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 /* ============================================================
-   MANIFESTO STRIP
+   MANIFESTO
    ============================================================ */
 .manifesto{
-  background:var(--ivory);
-  padding:clamp(70px,9vh,110px) 0;
+  background-color:var(--ivory);
+  background-image:var(--motif);
+  background-size:160px 160px;
+  padding:clamp(64px,9vh,110px) 0;
   border-bottom:1px solid var(--line);
   text-align:center;
 }
-.manifesto-inner{
-  max-width:780px;
-  margin:auto;
-}
 .manifesto blockquote{
   font-family:var(--serif);
-  font-size:clamp(1.6rem,3.2vw,2.6rem);
+  font-size:clamp(1.5rem,3.2vw,2.6rem);
   font-weight:300;
   font-style:italic;
   line-height:1.35;
@@ -373,7 +383,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .manifesto cite{
   font-family:var(--sans);
   font-style:normal;
-  font-size:.6rem;
+  font-size:.58rem;
   letter-spacing:.22em;
   text-transform:uppercase;
   color:var(--gold);
@@ -382,26 +392,34 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 /* ============================================================
    SECTION SHELL
    ============================================================ */
-.section{padding:clamp(80px,11vh,130px) 0;position:relative}
-.section-dark{background:var(--wine-deep);color:var(--ivory)}
-.section-paper{background:var(--paper)}
-.section-ivory{background:var(--ivory)}
+.section{padding:clamp(70px,11vh,130px) 0;position:relative}
+.section-dark{background:var(--wine-deep);color:var(--ivory);background-image:none}
+.section-paper{
+  background-color:var(--paper);
+  background-image:var(--motif);
+  background-size:170px 170px;
+}
+.section-ivory{
+  background-color:var(--ivory);
+  background-image:var(--motif);
+  background-size:170px 170px;
+}
 
 .section-header{
   max-width:680px;
-  margin-bottom:clamp(40px,6vh,64px);
+  margin-bottom:clamp(34px,6vh,64px);
 }
 .section-header.center{
   margin-left:auto;margin-right:auto;text-align:center;
 }
 .section-header h2{
-  font-size:clamp(2.4rem,4.8vw,4.2rem);
+  font-size:clamp(2.1rem,4.8vw,4.2rem);
   margin:14px 0 18px;
   text-wrap:balance;
 }
 .section-header p{
   color:var(--ink-soft);
-  font-size:.92rem;
+  font-size:.9rem;
   line-height:1.85;
   max-width:580px;
 }
@@ -409,7 +427,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .section-dark .section-header p{color:rgba(250,246,239,.68)}
 
 /* ============================================================
-   CRAFT TIMELINE — THE JOURNEY
+   CRAFT TIMELINE
    ============================================================ */
 .timeline{
   display:grid;
@@ -425,15 +443,15 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .timeline-step:last-child{border-right:none;padding-right:0}
 .timeline-num{
   font-family:var(--serif);
-  font-size:3.2rem;
+  font-size:3rem;
   font-weight:300;
   color:var(--gold-pale);
   line-height:1;
-  margin-bottom:16px;
+  margin-bottom:14px;
   display:block;
 }
 .timeline-step h3{
-  font-size:1.5rem;
+  font-size:1.45rem;
   margin-bottom:10px;
 }
 .timeline-step p{
@@ -441,16 +459,14 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   color:var(--ink-soft);
   line-height:1.8;
 }
-.section-dark .timeline-step{border-right-color:var(--line-light)}
-.section-dark .timeline-step p{color:rgba(250,246,239,.6)}
 
 /* ============================================================
-   COLLECTION — EDITORIAL GRID
+   COLLECTION
    ============================================================ */
 .collection-grid{
   display:grid;
   grid-template-columns:1.15fr .85fr;
-  gap:clamp(30px,5vw,70px);
+  gap:clamp(28px,5vw,70px);
   align-items:center;
 }
 .collection-visual{
@@ -470,17 +486,17 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .collection-caption{
   position:absolute;
   bottom:0;left:0;right:0;
-  padding:40px 28px 22px;
+  padding:40px 24px 20px;
   background:linear-gradient(transparent, rgba(28,22,18,.78));
   color:var(--ivory);
   font-family:var(--serif);
   font-style:italic;
-  font-size:1.3rem;
+  font-size:1.25rem;
 }
 
 .collection-copy .eyebrow{margin-bottom:16px}
 .collection-copy h2{
-  font-size:clamp(2.2rem,4vw,3.6rem);
+  font-size:clamp(2rem,4vw,3.6rem);
   margin-bottom:20px;
 }
 .collection-copy p{
@@ -492,13 +508,13 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .collection-meta{
   display:flex;
   flex-wrap:wrap;
-  gap:28px;
+  gap:24px;
   margin:28px 0 34px;
   padding-top:24px;
   border-top:1px solid var(--line);
 }
 .collection-meta dt{
-  font-size:.55rem;
+  font-size:.54rem;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--gold);
@@ -506,7 +522,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 .collection-meta dd{
   font-family:var(--serif);
-  font-size:1.1rem;
+  font-size:1.05rem;
   color:var(--ink);
 }
 
@@ -516,7 +532,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .artisan{
   display:grid;
   grid-template-columns:.9fr 1.1fr;
-  gap:clamp(30px,5vw,64px);
+  gap:clamp(28px,5vw,64px);
   align-items:center;
 }
 .artisan-image{
@@ -533,7 +549,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 .artisan-quote{
   font-family:var(--serif);
-  font-size:clamp(1.5rem,2.6vw,2.1rem);
+  font-size:clamp(1.45rem,2.6vw,2.1rem);
   font-style:italic;
   line-height:1.4;
   color:var(--gold);
@@ -541,20 +557,174 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 /* ============================================================
-   SALON — PRIVATE APPOINTMENT
+   FAMILY CHAIN
+   ============================================================ */
+.chain{position:relative}
+.chain::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--gold-pale) 6%,
+    var(--gold-pale) 94%,
+    transparent 100%
+  );
+  opacity:.75;
+}
+
+.chain-tier{
+  position:relative;
+  padding-top:46px;
+}
+
+.chain-dot{
+  position:absolute;
+  top:0;
+  left:50%;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--gold);
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 0 6px var(--ivory);
+  z-index:2;
+}
+
+.chain-tier-label{
+  display:table;
+  margin:0 auto 28px;
+  padding:6px 18px;
+  background:var(--ivory);
+  font-family:var(--sans);
+  font-size:.54rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  position:relative;
+  z-index:1;
+  white-space:nowrap;
+}
+
+.chain-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:28px 22px;
+  text-align:center;
+  transition:transform .45s var(--ease-soft), box-shadow .45s var(--ease-soft);
+}
+.chain-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 16px 36px rgba(46,22,20,.08);
+}
+
+.chain-card h3{
+  font-size:1.55rem;
+  margin:8px 0 8px;
+}
+.chain-card p{
+  font-size:.8rem;
+  color:var(--ink-soft);
+  line-height:1.8;
+}
+.chain-card .chain-role{
+  font-size:.54rem;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:500;
+  line-height:1.7;
+}
+
+.chain-row{
+  display:grid;
+  gap:20px;
+}
+.chain-row.two{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  max-width:900px;
+  margin:0 auto;
+}
+.chain-row.four{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.chain-row.four .chain-card{padding:26px 14px}
+.chain-row.four .chain-card h3{font-size:1.3rem}
+
+.chain-founder{
+  max-width:800px;
+  margin:0 auto;
+}
+.chain-founder-card{
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:26px;
+  align-items:center;
+  text-align:left;
+  padding:18px;
+}
+.chain-photo{
+  overflow:hidden;
+  background:var(--paper-deep);
+}
+.chain-photo img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  filter:sepia(16%);
+  transition:transform 1s var(--ease-out);
+}
+.chain-founder-card:hover .chain-photo img{transform:scale(1.05)}
+.chain-copy .chain-era{
+  display:block;
+  font-family:var(--sans);
+  font-size:.54rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.chain-copy h3{
+  font-size:2rem;
+  margin:0 0 4px;
+}
+.chain-copy p{
+  font-size:.84rem;
+  color:var(--ink-soft);
+  line-height:1.8;
+  margin-top:10px;
+}
+
+.chain-footnote{
+  text-align:center;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.15rem;
+  color:var(--ink-soft);
+  margin-top:34px;
+}
+
+/* ============================================================
+   SALON
    ============================================================ */
 .salon{
   background:var(--wine-deep);
   color:var(--ivory);
+  background-image:none;
 }
 .salon-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:clamp(40px,6vw,80px);
+  gap:clamp(36px,6vw,80px);
   align-items:start;
 }
 .salon-copy h2{
-  font-size:clamp(2.4rem,4.5vw,4rem);
+  font-size:clamp(2.1rem,4.5vw,4rem);
   margin:14px 0 22px;
 }
 .salon-copy p{
@@ -564,13 +734,13 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   margin-bottom:16px;
 }
 .salon-details{
-  margin-top:32px;
+  margin-top:30px;
   display:grid;
   gap:20px;
 }
 .salon-detail{
   display:flex;
-  gap:16px;
+  gap:14px;
   align-items:flex-start;
 }
 .salon-detail-icon{
@@ -588,7 +758,7 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   display:block;
   font-family:var(--sans);
   font-weight:400;
-  font-size:.6rem;
+  font-size:.58rem;
   letter-spacing:.18em;
   text-transform:uppercase;
   color:var(--gold-pale);
@@ -604,22 +774,22 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .salon-form{
   background:var(--ivory);
   color:var(--ink);
-  padding:clamp(28px,4vw,44px);
+  padding:clamp(24px,4vw,44px);
   border:1px solid var(--line);
 }
 .salon-form h3{
-  font-size:1.9rem;
+  font-size:1.8rem;
   margin-bottom:8px;
 }
 .salon-form > p{
   font-size:.78rem;
   color:var(--ink-soft);
-  margin-bottom:26px;
+  margin-bottom:24px;
 }
 .field{margin-bottom:16px}
 .field label{
   display:block;
-  font-size:.55rem;
+  font-size:.54rem;
   letter-spacing:.18em;
   text-transform:uppercase;
   font-weight:500;
@@ -630,25 +800,26 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 .field select,
 .field textarea{
   width:100%;
-  padding:12px 14px;
+  padding:13px 14px;
   border:1px solid var(--line);
   background:#fffdf9;
   font-family:var(--sans);
-  font-size:.82rem;
+  font-size:16px;
   color:var(--ink);
   outline:none;
   transition:border-color .3s;
   border-radius:0;
+  min-height:48px;
 }
 .field input:focus,
 .field select:focus,
 .field textarea:focus{border-color:var(--gold)}
-.field textarea{min-height:88px;resize:vertical}
+.field textarea{min-height:96px;resize:vertical}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
 .salon-form .btn{width:100%;margin-top:8px}
 .form-note{
-  font-size:.65rem;
+  font-size:.64rem;
   color:var(--ink-soft);
   margin-top:12px;
   text-align:center;
@@ -656,16 +827,18 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
 }
 
 /* ============================================================
-   CONTACT BAND
+   CONTACT BAND + ADDRESSES
    ============================================================ */
 .contact-band{
-  background:var(--ivory);
+  background-color:var(--ivory);
+  background-image:var(--motif);
+  background-size:170px 170px;
   text-align:center;
-  padding:clamp(70px,9vh,100px) 0;
+  padding:clamp(64px,9vh,100px) 0;
   border-top:1px solid var(--line);
 }
 .contact-band h2{
-  font-size:clamp(2.8rem,6vw,5rem);
+  font-size:clamp(2.6rem,6vw,5rem);
   margin:12px 0 10px;
 }
 .contact-band p{
@@ -674,15 +847,66 @@ header.scrolled{box-shadow:0 8px 40px rgba(28,22,18,.08)}
   margin-bottom:6px;
 }
 
+.addresses{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin:34px auto 0;
+  max-width:1100px;
+  text-align:left;
+}
+.addresses address{
+  font-style:normal;
+  background:rgba(255,253,249,.62);
+  border:1px solid var(--line);
+  padding:18px 18px 16px;
+  font-size:.78rem;
+  line-height:1.8;
+  color:var(--ink-soft);
+}
+.addresses strong{
+  display:block;
+  font-family:var(--sans);
+  font-size:.54rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:6px;
+}
+
+/* ============================================================
+   WHATSAPP FAB
+   ============================================================ */
+.whatsapp-fab{
+  position:fixed;
+  right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:90;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:14px 18px;
+  background:var(--gold);
+  color:var(--ivory);
+  border-radius:999px;
+  font-family:var(--sans);
+  font-size:.56rem;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  box-shadow:0 10px 30px rgba(46,22,20,.22);
+}
+
 /* ============================================================
    FOOTER
    ============================================================ */
 footer{
   background:var(--ink);
   color:rgba(250,246,239,.55);
-  padding:44px 0 36px;
-  font-size:.6rem;
-  letter-spacing:.16em;
+  padding:40px 0 34px;
+  font-size:.58rem;
+  letter-spacing:.15em;
   text-transform:uppercase;
 }
 .footer-inner{
@@ -690,7 +914,7 @@ footer{
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
-  gap:20px;
+  gap:18px;
 }
 .footer-mark{
   font-family:var(--serif);
@@ -700,13 +924,21 @@ footer{
 }
 .footer-links{
   display:flex;
-  gap:22px;
+  gap:18px;
   flex-wrap:wrap;
 }
 .footer-links a:hover{color:var(--gold-pale)}
+.footer-address{
+  width:100%;
+  text-align:center;
+  color:rgba(250,246,239,.4);
+  font-size:.52rem;
+  line-height:1.9;
+  margin-top:8px;
+}
 
 /* ============================================================
-   REVEAL ANIMATION
+   REVEAL
    ============================================================ */
 .reveal{
   opacity:0;
@@ -720,15 +952,24 @@ footer{
 .reveal-delay-4{transition-delay:.48s}
 
 /* ============================================================
-   RESPONSIVE
+   RESPONSIVE — TABLET
    ============================================================ */
 @media(max-width:1024px){
-  .timeline{grid-template-columns:repeat(2,1fr);gap:32px}
+  .timeline{grid-template-columns:repeat(2,1fr);gap:30px}
   .timeline-step{border-right:none;padding-right:0}
   .salon-grid{grid-template-columns:1fr}
 }
 
-@media(max-width:860px){
+/* ============================================================
+   RESPONSIVE — MOBILE NAV + LAYOUT
+   ============================================================ */
+@media(max-width:900px){
+  html{scroll-padding-top:76px}
+
+  .nav{min-height:70px;gap:12px}
+  .logo-main{font-size:1.55rem}
+  .logo-sub{font-size:.44rem;letter-spacing:.24em}
+
   .nav-links{display:none}
   .nav-links.open{
     display:flex;
@@ -736,12 +977,23 @@ footer{
     position:absolute;
     top:100%;left:0;right:0;
     background:var(--paper);
-    padding:24px 5%;
+    background-image:var(--motif);
+    background-size:160px 160px;
+    padding:14px 5% 22px;
     border-bottom:1px solid var(--line);
-    gap:18px;
+    gap:0;
     align-items:flex-start;
-    box-shadow:0 20px 40px rgba(28,22,18,.08);
+    box-shadow:0 20px 40px rgba(28,22,18,.1);
   }
+  .nav-links.open a{
+    display:block;
+    width:100%;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:.64rem;
+  }
+  .nav-links.open li:last-child a{border-bottom:none}
+
   .menu-toggle{display:block}
   .nav-cta{display:none}
 
@@ -749,15 +1001,115 @@ footer{
   .artisan{grid-template-columns:1fr}
   .collection-visual img{height:clamp(320px,45vh,460px)}
   .field-row{grid-template-columns:1fr}
+
+  .chain::before,
+  .chain-dot{display:none}
+  .chain-tier{padding-top:0;margin-bottom:42px}
+  .chain-tier:last-of-type{margin-bottom:0}
+  .chain-tier-label{margin-bottom:20px}
+  .chain-row.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .addresses{grid-template-columns:1fr}
 }
 
-@media(max-width:560px){
-  .hero h1{font-size:clamp(2.8rem,11vw,4.2rem)}
-  .hero-actions{flex-direction:column;align-items:stretch}
-  .btn{justify-content:center}
-  .timeline{grid-template-columns:1fr}
-  .logo-main{font-size:1.5rem}
-  .footer-inner{flex-direction:column;text-align:center}
+/* ============================================================
+   RESPONSIVE — PHONE
+   ============================================================ */
+@media(max-width:640px){
+  body{font-size:16px}
+
+  .topline{
+    font-size:.5rem;
+    letter-spacing:.16em;
+    padding:9px 12px;
+  }
+
+  .container{width:min(1320px,92%)}
+
+  .hero{
+    min-height:92svh;
+  }
+  .hero-content{
+    padding:72px 0 86px;
+  }
+  .hero h1{
+    font-size:clamp(2.55rem,11vw,4.2rem);
+    margin-bottom:20px;
+  }
+  .hero-lede{
+    font-size:.9rem;
+    line-height:1.85;
+    margin-bottom:28px;
+  }
+  .hero-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .hero-actions .btn{width:100%}
+  .hero-scroll{display:none}
+
+  .btn{
+    width:100%;
+    padding:16px 20px;
+  }
+
+  .section{padding:64px 0}
+
+  .section-header h2{
+    font-size:clamp(1.95rem,9vw,2.7rem);
+  }
+
+  .timeline{grid-template-columns:1fr;gap:28px}
+  .timeline-num{font-size:2.6rem}
+
+  .collection-visual img{
+    height:300px;
+  }
+  .collection-caption{
+    font-size:1.05rem;
+    padding:32px 18px 16px;
+  }
+
+  .artisan-image{padding:8px}
+  .artisan-image img{height:300px}
+
+  .chain-founder-card{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:14px;
+  }
+  .chain-photo img{height:260px}
+  .chain-row.two,
+  .chain-row.four{grid-template-columns:1fr}
+  .chain-tier-label{
+    white-space:normal;
+    text-align:center;
+    padding:6px 14px;
+  }
+  .chain-card{padding:24px 18px}
+
+  .salon-form{padding:22px 18px}
+  .field input,
+  .field select,
+  .field textarea{font-size:16px}
+
+  .addresses address{font-size:.82rem}
+
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+  .footer-links{
+    justify-content:center;
+    gap:12px 18px;
+  }
+
+  .whatsapp-fab{
+    right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:14px 16px;
+    font-size:.52rem;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -788,22 +1140,21 @@ footer{
       <li><a href="#journey">The Journey</a></li>
       <li><a href="#collection">The Collection</a></li>
       <li><a href="#artisan">The Hands</a></li>
+      <li><a href="#family">The Family</a></li>
       <li><a href="#salon">Private Salon</a></li>
     </ul>
 
     <a class="nav-cta" href="#salon">Request an Appointment</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
   </div>
 </header>
 
 <main>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-media">
-    <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=2400&q=90" alt="Hand-woven Kashmiri pashmina in natural light">
+    <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=2400&q=90" alt="Hand-woven Kashmiri pashmina textile in natural light">
   </div>
   <div class="hero-frame"></div>
 
@@ -828,9 +1179,7 @@ footer{
   <div class="hero-scroll">Scroll</div>
 </section>
 
-<!-- ============================================================
-     MANIFESTO
-     ============================================================ -->
+<!-- MANIFESTO -->
 <section class="manifesto">
   <div class="container-narrow reveal">
     <span class="eyebrow">Our Position</span>
@@ -842,9 +1191,7 @@ footer{
   </div>
 </section>
 
-<!-- ============================================================
-     CRAFT JOURNEY — TIMELINE
-     ============================================================ -->
+<!-- CRAFT JOURNEY -->
 <section class="section section-paper" id="journey">
   <div class="container">
     <div class="section-header reveal">
@@ -894,14 +1241,12 @@ footer{
   </div>
 </section>
 
-<!-- ============================================================
-     COLLECTION — EDITORIAL
-     ============================================================ -->
+<!-- COLLECTION -->
 <section class="section section-ivory" id="collection">
   <div class="container">
     <div class="collection-grid">
       <div class="collection-visual reveal">
-        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=85" alt="Kani shawl detail — hand-woven paisley">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85" alt="Fine pashmina shawl — hand-woven textile detail">
         <div class="collection-caption">Kani · A coded language of motifs</div>
       </div>
 
@@ -930,14 +1275,12 @@ footer{
   </div>
 </section>
 
-<!-- ============================================================
-     ARTISAN SPOTLIGHT
-     ============================================================ -->
+<!-- ARTISAN -->
 <section class="section section-paper" id="artisan">
   <div class="container">
     <div class="artisan">
       <div class="artisan-image reveal">
-        <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=1200&q=85" alt="Hands of a Kashmiri weaver at the loom">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=1200&q=85" alt="Traditional woven pashmina fabric — handloom detail">
       </div>
 
       <div class="artisan-copy reveal reveal-delay-1">
@@ -962,9 +1305,113 @@ footer{
   </div>
 </section>
 
-<!-- ============================================================
-     PRIVATE SALON — APPOINTMENT
-     ============================================================ -->
+<!-- FAMILY CHAIN -->
+<section class="section section-ivory" id="family">
+  <div class="container">
+
+    <div class="section-header center reveal">
+      <span class="eyebrow">Three generations · One house</span>
+      <h2>The Family Chain</h2>
+      <p>
+        HKSHAWLS is not a company with a family name attached. It is a family
+        that has kept a house alive — from one founder, to two stewards, to the
+        generation now carrying it forward.
+      </p>
+    </div>
+
+    <div class="chain">
+
+      <!-- FOUNDER -->
+      <div class="chain-tier reveal">
+        <span class="chain-dot" aria-hidden="true"></span>
+        <span class="chain-tier-label">The Founder · 1960</span>
+
+        <div class="chain-founder">
+          <article class="chain-card chain-founder-card">
+            <div class="chain-photo">
+              <img
+                src="assets/habibulal-hakak.jpg"
+                alt="Late Habibullah Hakak, founder of HKSHAWLS"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=900&q=85'">
+            </div>
+            <div class="chain-copy">
+              <span class="chain-era">Est. 1960 · Srinagar</span>
+              <h3>Habibullah Hakak</h3>
+              <p class="chain-role">Founder of HKSHAWLS</p>
+              <p>
+                He began with a single conviction — that the pashmina of Kashmir
+                deserved to be made slowly, honestly, and by hand. His name
+                remains the foundation of the house.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- OWNERS -->
+      <div class="chain-tier reveal reveal-delay-1">
+        <span class="chain-dot" aria-hidden="true"></span>
+        <span class="chain-tier-label">Second Generation · Owners</span>
+
+        <div class="chain-row two">
+          <article class="chain-card">
+            <h3>Shabir Hakak</h3>
+            <p class="chain-role">Owner · Handles HKSHAWLS major operations</p>
+            <p>
+              Carries the house forward — production, craft relationships and
+              the daily running of the atelier.
+            </p>
+          </article>
+
+          <article class="chain-card">
+            <h3>Firdous Hakak</h3>
+            <p class="chain-role">Owner · Handles HKSHAWLS major operations</p>
+            <p>
+              Oversees the house alongside Shabir — quality, client relationships
+              and the family's standards.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- FAMILY -->
+      <div class="chain-tier reveal reveal-delay-2">
+        <span class="chain-dot" aria-hidden="true"></span>
+        <span class="chain-tier-label">Third Generation · The Family</span>
+
+        <div class="chain-row four">
+          <article class="chain-card">
+            <h3>Er Haseem Hakak</h3>
+            <p class="chain-role">Family</p>
+          </article>
+
+          <article class="chain-card">
+            <h3>Hatim Hakak</h3>
+            <p class="chain-role">Family</p>
+          </article>
+
+          <article class="chain-card">
+            <h3>Haadi Hakak</h3>
+            <p class="chain-role">Family</p>
+          </article>
+
+          <article class="chain-card">
+            <h3>Fariz Hakak</h3>
+            <p class="chain-role">Family</p>
+          </article>
+        </div>
+
+        <p class="chain-footnote reveal">
+          The next generation carries the name not as a title, but as a responsibility.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE SALON -->
 <section class="section salon" id="salon">
   <div class="container">
     <div class="salon-grid">
@@ -986,19 +1433,26 @@ footer{
           <div class="salon-detail">
             <div class="salon-detail-icon">i</div>
             <div>
-              <strong>The Srinagar Salon</strong>
-              <span>Private viewings, Tuesday to Saturday. Address shared upon confirmation.</span>
+              <strong>Main Office — Srinagar</strong>
+              <span>Buchpora Chowk, Sarfia Colony — Main Office, Srinagar, Jammu &amp; Kashmir.</span>
             </div>
           </div>
           <div class="salon-detail">
             <div class="salon-detail-icon">ii</div>
             <div>
-              <strong>Off-site &amp; International</strong>
-              <span>Meetings arranged at your hotel or preferred location, subject to availability.</span>
+              <strong>Srinagar Salon</strong>
+              <span>Dalake Ghat 2, Below SBI Bank, Srinagar, Jammu &amp; Kashmir.</span>
             </div>
           </div>
           <div class="salon-detail">
             <div class="salon-detail-icon">iii</div>
+            <div>
+              <strong>New Delhi</strong>
+              <span>Lajpat Nagar 2, C-93, New Delhi.</span>
+            </div>
+          </div>
+          <div class="salon-detail">
+            <div class="salon-detail-icon">iv</div>
             <div>
               <strong>Wholesale &amp; Collaboration</strong>
               <span>For design houses, galleries, and curators — please indicate in your request.</span>
@@ -1014,24 +1468,26 @@ footer{
         <div class="field-row">
           <div class="field">
             <label for="salonName">Name</label>
-            <input id="salonName" required placeholder="Your full name">
+            <input id="salonName" required placeholder="Your full name" autocomplete="name">
           </div>
           <div class="field">
             <label for="salonPhone">Phone / WhatsApp</label>
-            <input id="salonPhone" required type="tel" placeholder="+ country code">
+            <input id="salonPhone" required type="tel" placeholder="+ country code" autocomplete="tel">
           </div>
         </div>
 
         <div class="field">
           <label for="salonEmail">Email</label>
-          <input id="salonEmail" type="email" placeholder="you@example.com">
+          <input id="salonEmail" type="email" placeholder="you@example.com" autocomplete="email">
         </div>
 
         <div class="field-row">
           <div class="field">
             <label for="salonPreference">Preference</label>
             <select id="salonPreference">
-              <option value="Srinagar salon">At the Srinagar salon</option>
+              <option value="Srinagar salon — Dalake Ghat 2">Srinagar salon — Dalake Ghat 2</option>
+              <option value="Main Office — Buchpora Chowk">Main Office — Buchpora Chowk</option>
+              <option value="New Delhi — Lajpat Nagar 2">New Delhi — Lajpat Nagar 2</option>
               <option value="My location">At my preferred location</option>
               <option value="Online">Online viewing</option>
             </select>
@@ -1066,15 +1522,32 @@ footer{
   </div>
 </section>
 
-<!-- ============================================================
-     CONTACT BAND
-     ============================================================ -->
-<section class="contact-band">
+<!-- CONTACT + ADDRESSES -->
+<section class="contact-band" id="contact">
   <div class="container reveal">
-    <span class="eyebrow">Srinagar · Jammu &amp; Kashmir</span>
+    <span class="eyebrow">Srinagar · New Delhi</span>
     <h2>HKSHAWLS</h2>
     <p>A wearable inheritance, since 1960.</p>
     <p style="margin-top:4px;font-size:.78rem;color:var(--gold);">Private appointments only.</p>
+
+    <div class="addresses">
+      <address>
+        <strong>Main Office · Srinagar</strong>
+        Buchpora Chowk, Sarfia Colony — Main Office,<br>
+        Srinagar, Jammu &amp; Kashmir.
+      </address>
+      <address>
+        <strong>Srinagar · Dalake Ghat</strong>
+        Dalake Ghat 2, Below SBI Bank,<br>
+        Srinagar, Jammu &amp; Kashmir.
+      </address>
+      <address>
+        <strong>New Delhi · Lajpat Nagar</strong>
+        Lajpat Nagar 2, C-93,<br>
+        New Delhi.
+      </address>
+    </div>
+
     <div style="margin-top:28px;">
       <a class="btn btn-outline-dark" href="https://wa.me/918899789606" target="_blank" rel="noopener">
         Speak with us on WhatsApp
@@ -1085,9 +1558,7 @@ footer{
 
 </main>
 
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
+<!-- FOOTER -->
 <footer>
   <div class="container footer-inner">
     <div class="footer-mark">HKSHAWLS</div>
@@ -1095,11 +1566,20 @@ footer{
       <a href="#journey">The Journey</a>
       <a href="#collection">Collection</a>
       <a href="#artisan">The Hands</a>
+      <a href="#family">The Family</a>
       <a href="#salon">Private Salon</a>
     </div>
     <div>© 1960–2026 · Srinagar, Kashmir</div>
+    <div class="footer-address">
+      Buchpora Chowk, Sarfia Colony · Dalake Ghat 2, Below SBI Bank, Srinagar · Lajpat Nagar 2, C-93, New Delhi
+    </div>
   </div>
 </footer>
+
+<!-- WHATSAPP FAB -->
+<a class="whatsapp-fab" href="https://wa.me/918899789606" target="_blank" rel="noopener" aria-label="Contact HKSHAWLS on WhatsApp">
+  WhatsApp
+</a>
 
 <script>
 /* ============================================================
@@ -1115,11 +1595,17 @@ window.addEventListener('scroll', () => {
    ============================================================ */
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
+
 menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
+
 navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
 });
 
 /* ============================================================
